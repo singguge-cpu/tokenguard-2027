@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenGuard Studio 2027 — AI Agent Cost Forensics, Quadratic Context Simulator &amp; LLM Budget Circuit-Breaker</title>
+  <meta name="description" content="100% browser-local FinOps telemetry workbench for Claude Code, OpenAI Codex, Cursor &amp; Gemini APIs. Simulate quadratic multi-turn cost curves, audit JSONL session logs for runaway loops, compress prompt prefixes, and arm a zero-dep local HTTP 429 budget circuit-breaker proxy." />
+  <meta property="og:title" content="TokenGuard Studio 2027 — Stop $500 Overnight AI Agent Bills" />
+  <meta property="og:description" content="Interactive quadratic context simulator (Dec 2026 official rates), JSONL session forensics, prompt token diet &amp; local HTTP 429 LLM budget firewall." />
+  <meta property="og:image" content="https://singguge-cpu.github.io/tokenguard-2027/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">⚡</span>
+        <div>
+          <strong>TokenGuard Studio <span class="badge">2027</span></strong>
+          <span class="brand-sub" data-i18n="brandSub">AI Agent FinOps Telemetry, JSONL Forensics &amp; Budget Circuit-Breaker</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" id="currency-toggle" class="icon-btn" title="Toggle USD / JPY">USD $</button>
+        <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
+        <a href="https://singguge.gumroad.com/l/tokenguard-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="navPro">Get Proxy Firewall ($29.99)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill" data-i18n="heroPill">Dec 2026 Verified Model Rates · 100% Local Canvas Telemetry · Zero Upload</span>
+        <h1 data-i18n="heroTitle">Stop Runaway AI Agent Bills Before They Burn $500 Overnight.</h1>
+        <p class="hero-desc" data-i18n="heroDesc">Simulate quadratic multi-turn context growth across <strong>12 verified Dec 2026 models</strong> (Claude 5.6, GPT-5.6/5.4, Gemini 3.8), drop real <code>.jsonl</code> session logs to catch cache-miss &amp; retry loops, compress bloated prefixes, and arm a <strong>real zero-dependency HTTP 429 Budget Circuit-Breaker Proxy</strong>.</p>
+        <div class="hero-cta-row">
+          <a href="#workbench" class="btn btn-primary" data-i18n="heroTry">Launch Live Simulator ↓</a>
+          <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="heroBundle">💎 3-in-1 Suite Bundle ($39.99 · Save $23)</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="./cover.jpg" alt="TokenGuard Studio 2027 LLM Circuit Breaker Telemetry" class="hero-img" />
+      </div>
+    </section>
+
+    <nav id="workbench" class="wb-nav" role="tablist">
+      <button type="button" class="wb-btn active" data-wb="sim" data-i18n="tabSim">1. Quadratic Cost &amp; Cache Simulator</button>
+      <button type="button" class="wb-btn" data-wb="forensics" data-i18n="tabForensics">2. JSONL Session Log Forensics</button>
+      <button type="button" class="wb-btn" data-wb="xray" data-i18n="tabXray">3. Prompt X-Ray &amp; Token Diet</button>
+      <button type="button" class="wb-btn" data-wb="breaker" data-i18n="tabBreaker">4. HTTP 429 Circuit-Breaker Config</button>
+    </nav>
+
+    <!-- WORKBENCH 1: QUADRATIC COST SIMULATOR -->
+    <section id="wb-sim" class="wb-section active">
+      <div class="kpi-strip">
+        <div class="kpi-card kpi-red">
+          <span class="kpi-label" data-i18n="kpiUnopt">Unoptimized Monthly Burn</span>
+          <strong id="kpi-unopt-val">$0.00</strong>
+          <span class="kpi-sub" id="kpi-unopt-sub">0M input · 0M output</span>
+        </div>
+        <div class="kpi-card kpi-green">
+          <span class="kpi-label" data-i18n="kpiOpt">TokenGuard Optimized Burn</span>
+          <strong id="kpi-opt-val">$0.00</strong>
+          <span class="kpi-sub" id="kpi-opt-sub">With cache + compact + routing</span>
+        </div>
+        <div class="kpi-card kpi-cyan">
+          <span class="kpi-label" data-i18n="kpiSave">Monthly / Annual Savings</span>
+          <strong id="kpi-save-val">$0.00</strong>
+          <span class="kpi-sub" id="kpi-save-sub">0% cost reduction</span>
+        </div>
+        <div class="kpi-card kpi-gold">
+          <span class="kpi-label" data-i18n="kpiCliff">Peak Context / 200K Cliff</span>
+          <strong id="kpi-cliff-val">0K tok</strong>
+          <span class="kpi-sub" id="kpi-cliff-sub">Safe context zone</span>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <aside class="card controls-card">
+          <div class="card-head">
+            <h2 data-i18n="simParams">Workload &amp; Optimization Levers</h2>
+            <button type="button" id="btn-ci-preset" class="chip-btn danger" data-i18n="btnCiPreset">🔥 Simulate Runaway CI</button>
+          </div>
+
+          <div class="field">
+            <label for="model-select" data-i18n="lblModel">Primary Reasoning Model (Dec 2026 Rates)</label>
+            <select id="model-select"></select>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><label for="sl-prefix" data-i18n="lblPrefix">System Prompt + MCP Schemas</label><span id="v-prefix">18,000 tok</span></div>
+            <input id="sl-prefix" type="range" min="1000" max="80000" step="1000" value="18000" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><label for="sl-turns" data-i18n="lblTurns">Turns per Agent Session</label><span id="v-turns">36 turns</span></div>
+            <input id="sl-turns" type="range" min="4" max="100" step="2" value="36" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><label for="sl-delta" data-i18n="lblDelta">New Context Added / Turn (files/logs)</label><span id="v-delta">2,800 tok</span></div>
+            <input id="sl-delta" type="range" min="400" max="10000" step="200" value="2800" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><label for="sl-out" data-i18n="lblOut">Output + Thinking Tokens / Turn</label><span id="v-out">1,400 tok</span></div>
+            <input id="sl-out" type="range" min="200" max="6000" step="100" value="1400" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><label for="sl-sessions" data-i18n="lblSessions">Agent Sessions / Day (Dev or CI)</label><span id="v-sessions">8 / day</span></div>
+            <input id="sl-sessions" type="range" min="1" max="60" step="1" value="8" />
+          </div>
+
+          <div class="divider"></div>
+          <div class="section-mini" data-i18n="optLevers">TokenGuard Optimization Levers</div>
+
+          <div class="slider-field">
+            <div class="slider-head"><label for="sl-cache" data-i18n="lblCache">Prompt Cache Hit Rate</label><span id="v-cache">85%</span></div>
+            <input id="sl-cache" type="range" min="0" max="95" step="5" value="85" />
+          </div>
+
+          <div class="field">
+            <label for="compact-select" data-i18n="lblCompact">Auto-<code>/compact</code> Context Compression</label>
+            <select id="compact-select">
+              <option value="0">Disabled (Unbounded Quadratic Growth)</option>
+              <option value="12" selected>Every 12 Turns (Recommended · Keep 35% Summary)</option>
+              <option value="20">Every 20 Turns (Balanced)</option>
+              <option value="30">Every 30 Turns (Light)</option>
+            </select>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><label for="sl-route" data-i18n="lblRoute">Offload Routine Turns to Fast/Mini Tier</label><span id="v-route">40%</span></div>
+            <input id="sl-route" type="range" min="0" max="80" step="5" value="40" />
+          </div>
+        </aside>
+
+        <div class="charts-col">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="chartCurveTitle">Cumulative Session Cost Curve (Turn 1 → N)</h2>
+                <p class="muted" data-i18n="chartCurveSub">Red: Unbounded quadratic input growth · Emerald: Prompt Cache + Auto-Compact + Smart Routing</p>
+              </div>
+              <div class="legend">
+                <span class="leg-item"><i class="dot dot-red"></i>Unoptimized</span>
+                <span class="leg-item"><i class="dot dot-green"></i>Optimized</span>
+              </div>
+            </div>
+            <canvas id="curve-canvas" class="telemetry-canvas" height="290"></canvas>
+          </div>
+
+          <div class="card table-card">
+            <div class="card-head">
+              <h2 data-i18n="matrixTitle">12-Model Monthly Cost Ranking (Same Workload)</h2>
+              <span class="chip" id="matrix-badge">Dec 2026 Official Rates</span>
+            </div>
+            <div class="table-wrap">
+              <table class="price-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>In / Out / Cache ($/1M)</th>
+                    <th>Unoptimized / mo</th>
+                    <th>Optimized / mo</th>
+                    <th>Savings</th>
+                  </tr>
+                </thead>
+                <tbody id="model-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 2: JSONL SESSION LOG FORENSICS -->
+    <section id="wb-forensics" class="wb-section">
+      <div class="forensics-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="forInputTitle">Drop or Paste Claude Code / API <code>.jsonl</code> Log</h2>
+            <div class="preset-row">
+              <button type="button" id="btn-demo-runaway" class="chip-btn danger" data-i18n="btnDemoRunaway">🔥 Runaway CI Loop Demo</button>
+              <button type="button" id="btn-demo-healthy" class="chip-btn ok" data-i18n="btnDemoHealthy">✅ Healthy Cached Session</button>
+            </div>
+          </div>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="jsonl-file" accept=".jsonl,.json,.log,.txt" hidden />
+            <span data-i18n="dropHint">📂 Drag &amp; drop a <code>~/.claude/projects/.../*.jsonl</code> file here, or paste lines below (processed 100% locally)</span>
+          </label>
+          <textarea id="jsonl-input" class="code-input" rows="11" spellcheck="false"></textarea>
+          <div class="action-row">
+            <button type="button" id="btn-analyze-jsonl" class="btn btn-primary btn-sm" data-i18n="btnAnalyzeLog">🔍 Run Cost Forensics</button>
+            <button type="button" id="btn-export-report" class="btn btn-outline btn-sm" data-i18n="btnExportReport">⬇ Export Executive FinOps Report (.md)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-i18n="forChartTitle">Turn-by-Turn Spend &amp; Runaway Spike Detector</h2>
+              <p class="muted" id="for-summary">Load a demo or drop your JSONL log to pinpoint exact budget leaks.</p>
+            </div>
+            <span class="chip" id="for-total-badge">$0.00</span>
+          </div>
+          <canvas id="spike-canvas" class="telemetry-canvas" height="240"></canvas>
+          <div id="for-alerts" class="alert-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 3: PROMPT X-RAY & TOKEN DIET -->
+    <section id="wb-xray" class="wb-section">
+      <div class="xray-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="xrayInTitle">Paste Bloated <code>CLAUDE.md</code>, System Prompt, or MCP Schema</h2>
+            <button type="button" id="btn-sample-prompt" class="chip-btn" data-i18n="btnSamplePrompt">Load Bloated Sample</button>
+          </div>
+          <textarea id="prompt-input" class="code-input" rows="14" spellcheck="false"></textarea>
+          <div class="action-row">
+            <button type="button" id="btn-compress" class="btn btn-primary btn-sm" data-i18n="btnCompress">✂️ Run Safe Token Diet Compressor</button>
+            <button type="button" id="btn-copy-compressed" class="btn btn-outline btn-sm" data-i18n="btnCopyDiet">Copy Compressed Prompt</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="xrayOutTitle">Token Composition X-Ray &amp; Annual Savings</h2>
+            <span class="chip" id="diet-badge">0% saved</span>
+          </div>
+          <div class="xray-bar" id="xray-bar">
+            <div class="xb-seg xb-core" id="xb-core" style="width:60%">Core</div>
+            <div class="xb-seg xb-code" id="xb-code" style="width:20%">Code</div>
+            <div class="xb-seg xb-bloat" id="xb-bloat" style="width:20%">Whitespace/Dup</div>
+          </div>
+          <div class="xray-stats" id="xray-stats"></div>
+          <h3 class="mini-h3" data-i18n="xrayCompressedPreview">Compressed Output Preview</h3>
+          <pre class="code-box"><code id="compressed-output"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 4: CIRCUIT-BREAKER CONFIGURATOR -->
+    <section id="wb-breaker" class="wb-section">
+      <div class="breaker-grid">
+        <div class="card">
+          <h2 data-i18n="brkTitle">Local HTTP 429 Budget Circuit-Breaker Policy</h2>
+          <p class="muted" data-i18n="brkSub">Configure hard spend ceilings &amp; loop detection for the zero-dependency <code>tokenguard-proxy.mjs</code> firewall (included in TokenGuard 2027 Pro).</p>
+          <div class="field-2 mt-12">
+            <div class="field"><label for="cfg-daily">Max Daily Spend (USD)</label><input id="cfg-daily" type="number" step="0.5" value="5.00" /></div>
+            <div class="field"><label for="cfg-session">Max Session Spend (USD)</label><input id="cfg-session" type="number" step="0.25" value="1.50" /></div>
+          </div>
+          <div class="field-2">
+            <div class="field"><label for="cfg-port">Local Proxy Port</label><input id="cfg-port" type="number" value="4747" /></div>
+            <div class="field"><label for="cfg-loop">Identical Retry Loop Limit</label><input id="cfg-loop" type="number" value="4" /></div>
+          </div>
+          <div class="field">
+            <label for="cfg-action">On Budget Threshold Exceeded</label>
+            <select id="cfg-action">
+              <option value="block_429" selected>Hard Trip: Return HTTP 429 Budget Circuit Breaker</option>
+              <option value="downgrade">Smart Downgrade: Route to Haiku 5.5 / GPT-5 Mini</option>
+              <option value="warn_only">Shadow Audit: Log Alert + Allow Request</option>
+            </select>
+          </div>
+          <div class="action-row mt-12">
+            <button type="button" id="btn-copy-brk" class="btn btn-outline btn-sm">Copy tokenguard.config.json</button>
+            <button type="button" id="btn-dl-brk" class="btn btn-primary btn-sm">⬇ Download tokenguard.config.json</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>tokenguard.config.json + Quick Launch</h2>
+            <span class="chip">HTTP 429 ARMED</span>
+          </div>
+          <pre class="code-box"><code id="breaker-output"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO SUITE & 3-IN-1 BUNDLE -->
+    <section class="pro-grid">
+      <div class="card pro-main">
+        <span class="pill pill-cyan" data-i18n="proTag">FLAGSHIP DEVFINOPS RUNTIME · ONE-TIME $29.99 · PAYS FOR ITSELF DAY 1</span>
+        <h2 data-i18n="proTitle">Deploy the Real Zero-Dep LLM Budget Circuit-Breaker Proxy Tonight</h2>
+        <p class="muted" data-i18n="proDesc">Don't wake up to a ¥150,000 / $1,000 CI LLM bill. TokenGuard 2027 Pro ships real, unit-tested production infrastructure with zero SaaS fees:</p>
+        <ul class="pro-list">
+          <li data-i18n="pf1">⚡ <strong>Real Local HTTP Reverse Proxy Firewall (<code>tokenguard-proxy.mjs</code>)</strong> — Point <code>ANTHROPIC_BASE_URL</code> or <code>OPENAI_BASE_URL</code> at localhost:4747; enforces hard daily/session USD caps, stops retry loops with <code>HTTP 429</code>, logs every turn to JSONL &amp; serves a live local spend dashboard (<code>/dashboard</code>)</li>
+          <li data-i18n="pf2">📊 <strong>Session Log Forensics CLI (<code>tokenguard-audit.mjs</code>)</strong> — Scans <code>~/.claude/projects/**/*.jsonl</code> or CI logs and exports Markdown + CSV CFO/CTO cost reports</li>
+          <li data-i18n="pf3">🔔 <strong>Claude Code Context-Bloat Guard Hook (<code>budget-guard-hook.mjs</code>)</strong> — Warns/blocks when sessions exceed token bloat thresholds without <code>/compact</code></li>
+          <li data-i18n="pf4">🧪 <strong>Full Automated Integration Test Suite (<code>node --test</code>) + GitHub Actions CI Spend Guard + Japanese Enterprise FinOps Guide + Offline HTML Studio</strong></li>
+        </ul>
+        <div class="pro-buy-row">
+          <div><span class="strike">$79</span> <strong class="big-price">$29.99</strong> <span class="muted">one-time</span></div>
+          <a href="https://singguge.gumroad.com/l/tokenguard-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-i18n="proCta">Get TokenGuard 2027 Pro →</a>
+        </div>
+      </div>
+
+      <div class="card bundle-card">
+        <span class="pill pill-gold" data-i18n="bunTag">BEST VALUE · SAVE $23 (37% OFF)</span>
+        <h2 data-i18n="bunTitle">💎 Complete 2027 AI Engineering Suite (3-in-1 Bundle)</h2>
+        <p class="muted" data-i18n="bunDesc">Everything a solo founder or engineering team needs to ship fast, stay secure, and cap AI spend forever:</p>
+        <ul class="bundle-list">
+          <li>⚡ <strong>TokenGuard 2027 Pro</strong> ($29.99 value) — Budget Proxy Firewall + Forensics CLI</li>
+          <li>🛡️ <strong>MCPShield 2027 Pro</strong> ($19.99 value) — Security CLI + <code>PreToolUse</code> Guard Hooks</li>
+          <li>🧩 <strong>AgentRules 2027 Pro</strong> ($12.99 value) — 12 Stack Packs + 24 Slash Commands + Sync CLI</li>
+          <li>🎁 <strong>Bonus:</strong> EN + JP Playbooks &amp; All 3 Offline Air-Gapped HTML Studios</li>
+        </ul>
+        <div class="bundle-price">
+          <span class="strike">$62.97</span> <strong class="big-price gold-txt">$39.99</strong> <span class="muted">lifetime</span>
+        </div>
+        <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027" target="_blank" rel="noopener" class="btn btn-gold btn-lg btn-full" data-i18n="bunCta">Get Complete 3-in-1 Suite ($39.99) →</a>
+        <p class="tiny-note">Instant Gumroad ZIP download · Commercial team license · Zero subscriptions</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>TokenGuard Studio 2027 · 100% client-side FinOps telemetry — zero logs leave your browser.</span>
+      <div class="footer-links">
+        <a href="https://github.com/singguge-cpu/tokenguard-2027" target="_blank" rel="noopener">GitHub (MIT)</a>
+        <a href="https://singguge-cpu.github.io/mcpshield-2027/" target="_blank" rel="noopener">MCPShield</a>
+        <a href="https://agent-rules-2027-977732096673.us-east1.run.app" target="_blank" rel="noopener">AgentRules</a>
+        <a href="https://singguge.gumroad.com" target="_blank" rel="noopener">Gumroad Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
