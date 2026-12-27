@@ -1,40 +1,66 @@
 (() => {
-  // Verified December 2026 Official API Rates (USD per 1M tokens)
+  // Verified December 27, 2026 Official API Rates (USD per 1M tokens)
+  // Sources: platform.claude.com/docs/en/about-claude/pricing | developers.openai.com/api/docs/pricing | ai.google.dev/gemini-api/docs/pricing
   const MODELS = [
-    { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', provider: 'Anthropic', input: 2.0, output: 10.0, cacheRead: 0.1, cheapId: 'claude-haiku-5-5' },
-    { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', provider: 'Anthropic', input: 4.0, output: 20.0, cacheRead: 0.2, cheapId: 'claude-haiku-5-5' },
-    { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', provider: 'Anthropic', input: 8.0, output: 40.0, cacheRead: 0.4, cheapId: 'claude-sonnet-5-6' },
-    { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', provider: 'Anthropic', input: 0.1, output: 0.5, cacheRead: 0.01, cheapId: 'claude-haiku-5-5' },
-    { id: 'gpt-5-6-sol', name: 'OpenAI GPT-5.6 Sol', provider: 'OpenAI', input: 5.0, output: 30.0, cacheRead: 0.5, cheapId: 'gpt-5-mini' },
-    { id: 'gpt-5-4', name: 'OpenAI GPT-5.4 / Terra', provider: 'OpenAI', input: 2.5, output: 15.0, cacheRead: 0.25, cheapId: 'gpt-5-4-mini' },
-    { id: 'gpt-5', name: 'OpenAI GPT-5', provider: 'OpenAI', input: 1.25, output: 10.0, cacheRead: 0.125, cheapId: 'gpt-5-mini' },
-    { id: 'gpt-5-4-mini', name: 'OpenAI GPT-5.4 Mini', provider: 'OpenAI', input: 0.75, output: 4.5, cacheRead: 0.075, cheapId: 'gpt-5-mini' },
-    { id: 'gpt-5-mini', name: 'OpenAI GPT-5 Mini', provider: 'OpenAI', input: 0.25, output: 2.0, cacheRead: 0.03, cheapId: 'gpt-5-mini' },
-    { id: 'gemini-3-8-flash', name: 'Gemini 3.8 Flash', provider: 'Google', input: 0.75, output: 3.75, cacheRead: 0.075, cheapId: 'gemini-3-5-flash-lite' },
-    { id: 'gemini-3-5-flash-lite', name: 'Gemini 3.5 Flash-Lite', provider: 'Google', input: 0.3, output: 2.5, cacheRead: 0.03, cheapId: 'gemini-3-5-flash-lite' },
-    { id: 'gemini-2-5-pro', name: 'Gemini 2.5 Pro', provider: 'Google', input: 1.25, output: 10.0, cacheRead: 0.125, cheapId: 'gemini-3-5-flash-lite' }
+    { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', provider: 'Anthropic', input: 4.0, output: 20.0, cacheWrite: 5.0, cacheRead: 0.20, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'claude-haiku-5-5', note: '1M flat' },
+    { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', provider: 'Anthropic', input: 2.0, output: 10.0, cacheWrite: 2.5, cacheRead: 0.10, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'claude-haiku-5-5', note: '1M flat' },
+    { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', provider: 'Anthropic', input: 8.0, output: 40.0, cacheWrite: 10.0, cacheRead: 0.20, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'claude-sonnet-5-6', note: '0.025x cache' },
+    { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', provider: 'Anthropic', input: 0.10, output: 0.50, cacheWrite: 0.125, cacheRead: 0.01, longThreshold: 100000, longInMult: 5, longOutMult: 5, longCacheMult: 5, cheapId: 'claude-haiku-5-5', note: '>100K = 5x' },
+    { id: 'claude-sonnet-4-6', name: 'Claude Sonnet 4.6', provider: 'Anthropic', input: 3.0, output: 15.0, cacheWrite: 3.75, cacheRead: 0.30, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'claude-haiku-5-5', note: 'Legacy 1M' },
+    { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', provider: 'OpenAI', input: 8.0, output: 40.0, cacheWrite: 10.0, cacheRead: 0.40, longThreshold: 272000, longInMult: 2, longOutMult: 1.5, longCacheMult: 2, cheapId: 'gpt-6.1-terra', note: '>272K = 2x/1.5x' },
+    { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', provider: 'OpenAI', input: 2.0, output: 10.0, cacheWrite: 2.5, cacheRead: 0.10, longThreshold: 272000, longInMult: 2, longOutMult: 1.5, longCacheMult: 2, cheapId: 'gpt-6-luna', note: '>272K = 2x/1.5x' },
+    { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra', provider: 'OpenAI', input: 1.0, output: 5.0, cacheWrite: 1.25, cacheRead: 0.05, longThreshold: 272000, longInMult: 2, longOutMult: 1.5, longCacheMult: 2, cheapId: 'gpt-6-luna', note: '>272K = 2x/1.5x' },
+    { id: 'gpt-6-luna', name: 'GPT-6 Luna', provider: 'OpenAI', input: 0.10, output: 0.50, cacheWrite: 0.125, cacheRead: 0.01, longThreshold: 272000, longInMult: 2, longOutMult: 1.5, longCacheMult: 2, cheapId: 'gpt-6-luna', note: '>272K = 2x/1.5x' },
+    { id: 'gemini-4-carbon', name: 'Gemini Carbon (4)', provider: 'Google', input: 4.0, output: 20.0, cacheWrite: 4.0, cacheRead: 0.20, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'gemini-helium', note: '1.25x cw Jan 12' },
+    { id: 'gemini-4-neon', name: 'Gemini Neon (4)', provider: 'Google', input: 3.0, output: 15.0, cacheWrite: 3.0, cacheRead: 0.15, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'gemini-helium', note: '1.25x cw Jan 12' },
+    { id: 'gemini-helium', name: 'Gemini Helium', provider: 'Google', input: 1.5, output: 7.5, cacheWrite: 1.5, cacheRead: 0.075, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'gemini-helium', note: '0.05x cache' },
+    { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', provider: 'Google', input: 0.75, output: 3.75, cacheWrite: 0.75, cacheRead: 0.075, longThreshold: null, longInMult: 1, longOutMult: 1, longCacheMult: 1, cheapId: 'gemini-3.8-flash', note: '$1.50/$7.50 Jan 1' }
   ];
+
+  function effectiveRates(m, totalInputTokens) {
+    if (m.longThreshold && totalInputTokens > m.longThreshold) {
+      return {
+        input: m.input * m.longInMult,
+        output: m.output * m.longOutMult,
+        cacheWrite: m.cacheWrite * m.longCacheMult,
+        cacheRead: m.cacheRead * m.longCacheMult,
+        isLong: true
+      };
+    }
+    return { input: m.input, output: m.output, cacheWrite: m.cacheWrite, cacheRead: m.cacheRead, isLong: false };
+  }
+
+  // Cookieless anonymous visit/feature counter (no prompts, logs, or PII are ever transmitted)
+  const TELEMETRY_URL = 'https://agent-rules-2027-977732096673.us-east1.run.app/t';
+  const SRC_TAG = (new URLSearchParams(window.location.search).get('utm_source') || new URLSearchParams(window.location.search).get('src') || 'direct').slice(0, 32);
+  let coreActionTracked = false;
+  function trackEvent(ev, detail = '') {
+    try {
+      const q = new URLSearchParams({ app: 'tokenguard', ev, src: SRC_TAG, d: detail.slice(0, 32) });
+      fetch(`${TELEMETRY_URL}?${q.toString()}`, { mode: 'no-cors', keepalive: true }).catch(() => {});
+    } catch {}
+  }
 
   const I18N = {
     en: {
-      brandSub: 'AI Agent FinOps Telemetry, JSONL Forensics & Budget Circuit-Breaker',
-      navPro: 'Get Proxy Firewall ($29.99)',
-      heroPill: 'Dec 2026 Verified Model Rates · 100% Local Canvas Telemetry · Zero Upload',
-      heroTitle: 'Stop Runaway AI Agent Bills Before They Burn $500 Overnight.',
-      heroDesc: 'Simulate quadratic multi-turn context growth across <strong>12 verified Dec 2026 models</strong> (Claude 5.6, GPT-5.6/5.4, Gemini 3.8), drop real <code>.jsonl</code> session logs to catch cache-miss &amp; retry loops, compress bloated prefixes, and arm a <strong>real zero-dependency HTTP 429 Budget Circuit-Breaker Proxy</strong>.',
+      brandSub: 'AI Agent FinOps Telemetry, JSONL Forensics & Local Budget Circuit-Breaker',
+      navPro: 'Pro Proxy · $14.99 Launch (Code: LAUNCH7)',
+      heroPill: 'Verified Official Pricing (Dec 27, 2026) · 100% Local Log Parsing · Zero Log Upload',
+      heroTitle: 'Stop Runaway AI Agent Bills Before They Burn Your API Budget Overnight.',
+      heroDesc: 'Model multi-turn context growth, cache writes, and long-context surcharges across <strong>13 verified Dec 27, 2026 official models</strong> (Claude 5.6/5.2/5.5, OpenAI GPT-6.3/6.2/6.1/6, Gemini 4/3.8), audit real <code>.jsonl</code> logs locally, and enforce hard spend limits with a <strong>zero-dependency local HTTP 429 proxy</strong>.',
       heroTry: 'Launch Live Simulator ↓',
-      heroBundle: '💎 3-in-1 Suite Bundle ($39.99 · Save $23)',
-      tabSim: '1. Quadratic Cost & Cache Simulator',
-      tabForensics: '2. JSONL Session Log Forensics',
+      heroBundle: '💎 3-in-1 Suite ($39.99)',
+      tabSim: '1. Context & Cache Simulator',
+      tabForensics: '2. JSONL Log Forensics',
       tabXray: '3. Prompt X-Ray & Token Diet',
       tabBreaker: '4. HTTP 429 Circuit-Breaker Config',
       kpiUnopt: 'Unoptimized Monthly Burn',
       kpiOpt: 'TokenGuard Optimized Burn',
       kpiSave: 'Monthly / Annual Savings',
-      kpiCliff: 'Peak Context / 200K Cliff',
+      kpiCliff: 'Peak Context / Long-Context Tier',
       simParams: 'Workload & Optimization Levers',
       btnCiPreset: '🔥 Simulate Runaway CI',
-      lblModel: 'Primary Reasoning Model (Dec 2026 Rates)',
+      lblModel: 'Primary Model (Verified Dec 27, 2026)',
       lblPrefix: 'System Prompt + MCP Schemas',
       lblTurns: 'Turns per Agent Session',
       lblDelta: 'New Context Added / Turn (files/logs)',
@@ -45,14 +71,14 @@
       lblCompact: 'Auto-<code>/compact</code> Context Compression',
       lblRoute: 'Offload Routine Turns to Fast/Mini Tier',
       chartCurveTitle: 'Cumulative Session Cost Curve (Turn 1 → N)',
-      chartCurveSub: 'Red: Unbounded quadratic input growth · Emerald: Prompt Cache + Auto-Compact + Smart Routing',
-      matrixTitle: '12-Model Monthly Cost Ranking (Same Workload)',
+      chartCurveSub: 'Red: Unbounded input growth + long-context cliffs · Emerald: Cache writes/reads + Auto-Compact + Routing',
+      matrixTitle: '13-Model Monthly Cost Comparison (Official Dec 27, 2026 Rates)',
       forInputTitle: 'Drop or Paste Claude Code / API <code>.jsonl</code> Log',
       btnDemoRunaway: '🔥 Runaway CI Loop Demo',
       btnDemoHealthy: '✅ Healthy Cached Session',
-      dropHint: '📂 Drag &amp; drop a <code>~/.claude/projects/.../*.jsonl</code> file here, or paste lines below (processed 100% locally)',
+      dropHint: '📂 Drag &amp; drop a <code>~/.claude/projects/.../*.jsonl</code> file here, or paste lines below (parsed 100% locally)',
       btnAnalyzeLog: '🔍 Run Cost Forensics',
-      btnExportReport: '⬇ Export Executive FinOps Report (.md)',
+      btnExportReport: '⬇ Export FinOps Report (.md)',
       forChartTitle: 'Turn-by-Turn Spend & Runaway Spike Detector',
       xrayInTitle: 'Paste Bloated <code>CLAUDE.md</code>, System Prompt, or MCP Schema',
       btnSamplePrompt: 'Load Bloated Sample',
@@ -62,34 +88,34 @@
       xrayCompressedPreview: 'Compressed Output Preview',
       brkTitle: 'Local HTTP 429 Budget Circuit-Breaker Policy',
       brkSub: 'Configure hard spend ceilings &amp; loop detection for the zero-dependency <code>tokenguard-proxy.mjs</code> firewall (included in TokenGuard 2027 Pro).',
-      proTag: 'FLAGSHIP DEVFINOPS RUNTIME · ONE-TIME $29.99 · PAYS FOR ITSELF DAY 1',
-      proTitle: 'Deploy the Real Zero-Dep LLM Budget Circuit-Breaker Proxy Tonight',
-      proDesc: 'Don\'t wake up to a ¥150,000 / $1,000 CI LLM bill. TokenGuard 2027 Pro ships real, unit-tested production infrastructure with zero SaaS fees:',
-      proCta: 'Get TokenGuard 2027 Pro →',
-      bunTag: 'BEST VALUE · SAVE $23 (37% OFF)',
+      proTag: '7-DAY LAUNCH OFFER (DEC 27 – JAN 3) · FIRST 10 BUYERS · CODE: LAUNCH7',
+      proTitle: 'Run the Local Zero-Dep HTTP 429 LLM Budget Circuit-Breaker Proxy',
+      proDesc: 'Move from manual browser estimates to automated runtime spend enforcement on your dev machine or CI runner:',
+      proCta: 'Get TokenGuard Pro ($14.99 Launch) →',
+      bunTag: '3-IN-1 DEV SUITE · $39.99 ONE-TIME',
       bunTitle: '💎 Complete 2027 AI Engineering Suite (3-in-1 Bundle)',
-      bunDesc: 'Everything a solo founder or engineering team needs to ship fast, stay secure, and cap AI spend forever:',
+      bunDesc: 'All three developer kits in one download — AgentRules Pro + MCPShield Pro + TokenGuard Pro:',
       bunCta: 'Get Complete 3-in-1 Suite ($39.99) →'
     },
     ja: {
       brandSub: 'AIエージェント FinOps可視化・JSONLログ解析・ローカルLLM予算遮断プロキシ',
-      navPro: '予算遮断プロキシ版 ($29.99)',
-      heroPill: '2026年12月最新公式レート対応 · 完全ブラウザローカル描画 · 送信ゼロ',
-      heroTitle: 'CIやAIエージェントの「一晩15万円」暴走課金を構造的にゼロにする。',
-      heroDesc: '<strong>2026年12月最新12モデル</strong>（Claude 5.6 / GPT-5.6 / Gemini 3.8）の二次関数的コンテキスト膨張をリアルタイム可視化。Claude Code の <code>.jsonl</code> ログからキャッシュミスや暴走ループを特定し、<strong>ゼロ依存ローカル HTTP 429 予算遮断プロキシ</strong>で上限強制停止できます。',
+      navPro: 'Pro版 初回 $14.99 (コード: LAUNCH7)',
+      heroPill: '2026年12月27日 公式料金確認済 · ログ完全ローカル解析 · 外部送信ゼロ',
+      heroTitle: 'AIエージェントの暴走課金を、ローカルHTTP 429上限遮断で未然に防ぐ。',
+      heroDesc: '<strong>2026年12月27日確認済みの公式13モデル</strong>（Claude 5.6/5.2/5.5・OpenAI GPT-6.3/6.2/6.1/6・Gemini 4/3.8）のキャッシュ書込・長文コンテキスト割増（Haiku 5.5は100K超で5倍、GPT-6系は272K超で入力2倍）を正確に試算。<code>.jsonl</code>ログ解析と<strong>ゼロ依存ローカル HTTP 429 予算遮断プロキシ</strong>に対応。',
       heroTry: 'シミュレーターを使う ↓',
-      heroBundle: '💎 3製品完全バンドル ($39.99 · $23お得)',
-      tabSim: '1. コンテキスト膨張＆キャッシュ試算',
+      heroBundle: '💎 3製品バンドル ($39.99)',
+      tabSim: '1. コンテキスト＆キャッシュ試算',
       tabForensics: '2. JSONLログ暴走解析',
       tabXray: '3. プロンプトX線＆トークン圧縮',
       tabBreaker: '4. HTTP 429 予算遮断設定',
       kpiUnopt: '未対策の月額LLM課金',
       kpiOpt: 'TokenGuard最適化後',
       kpiSave: '月間 / 年間削減額',
-      kpiCliff: '最大コンテキスト / 200K崖',
+      kpiCliff: '最大コンテキスト / 長文課金境界',
       simParams: 'ワークロード＆最適化レバー',
       btnCiPreset: '🔥 CI暴走を再現',
-      lblModel: 'メイン推論モデル（2026年12月公式レート）',
+      lblModel: 'メイン推論モデル（2026/12/27公式レート）',
       lblPrefix: 'システムプロンプト＋MCP定義',
       lblTurns: '1セッションあたりターン数',
       lblDelta: '1ターンあたり追加コンテキスト',
@@ -100,14 +126,14 @@
       lblCompact: '自動 <code>/compact</code> コンテキスト圧縮',
       lblRoute: '定型作業を軽量モデルへルーティング',
       chartCurveTitle: 'セッション累積コスト曲線（ターン1 → N）',
-      chartCurveSub: '赤：未圧縮の二次関数的課金膨張 ／ 緑：キャッシュ＋自動圧縮＋モデル最適化',
-      matrixTitle: '全12モデル 月額コスト比較ランキング（同一負荷）',
+      chartCurveSub: '赤：未圧縮＋長文割増の課金膨張 ／ 緑：キャッシュ書込/読取＋自動圧縮＋ルーティング',
+      matrixTitle: '公式13モデル 月額コスト比較（2026/12/27確認済レート）',
       forInputTitle: 'Claude Code / API の <code>.jsonl</code> ログをドロップまたは貼付',
       btnDemoRunaway: '🔥 CI暴走ループ例を読込',
       btnDemoHealthy: '✅ キャッシュ健全セッション例',
-      dropHint: '📂 <code>~/.claude/projects/.../*.jsonl</code> をここへドロップ（外部送信ゼロ・完全ローカル解析）',
+      dropHint: '📂 <code>~/.claude/projects/.../*.jsonl</code> をここへドロップ（ログ外部送信ゼロ・完全ローカル解析）',
       btnAnalyzeLog: '🔍 コスト原因を解析',
-      btnExportReport: '⬇ 経営・CTO向け削減レポート出力 (.md)',
+      btnExportReport: '⬇ FinOpsレポート出力 (.md)',
       forChartTitle: 'ターン別課金スパイク＆暴走ループ検知',
       xrayInTitle: '肥大化した <code>CLAUDE.md</code> やMCPスキーマを貼付',
       btnSamplePrompt: '肥大化サンプル読込',
@@ -117,34 +143,34 @@
       xrayCompressedPreview: '圧縮後プレビュー',
       brkTitle: 'ローカル HTTP 429 予算サーキットブレーカー設定',
       brkSub: 'Pro版同梱のゼロ依存プロキシ <code>tokenguard-proxy.mjs</code> 用の日次/セッション上限・ループ遮断ルールを生成します。',
-      proTag: '本番DEVFINOPSランタイム · 買い切り $29.99 · 初日で元が取れる',
-      proTitle: 'ゼロ依存ローカルLLM予算遮断プロキシを今夜導入',
-      proDesc: '「月曜に出社したらCIのLLM課金が15万円」を二度と起こさない実稼働インフラ一式：',
-      proCta: 'TokenGuard 2027 Pro を入手 →',
-      bunTag: '最安バンドル · $23割引 (37% OFF)',
+      proTag: '7日間初回割引 (12/27〜1/3) · 先着10名 · コード: LAUNCH7',
+      proTitle: 'ゼロ依存ローカル HTTP 429 LLM予算遮断プロキシを導入',
+      proDesc: 'ブラウザ上の手動試算から、開発機・CIでのリアルタイム強制遮断へ移行できます：',
+      proCta: 'TokenGuard Pro を入手 ($14.99 初回) →',
+      bunTag: '3製品開発スイート · 買い切り $39.99',
       bunTitle: '💎 2027 AIエンジニアリング完全3点セット',
-      bunDesc: 'ルール統一・MCPセキュリティ・LLM課金遮断の3本柱を買い切りで一括導入：',
+      bunDesc: 'AgentRules Pro・MCPShield Pro・TokenGuard Pro を一括収録：',
       bunCta: '完全3点セットを入手 ($39.99) →'
     },
     zh: {
-      brandSub: 'AI Agent 成本取证大屏 · JSONL 跑飞日志分析 · 本地 LLM 预算熔断防火墙',
-      navPro: '获取熔断代理防火墙 ($29.99)',
-      heroPill: '2026年12月实测官方定价 · 100% 浏览器本地 Canvas 图表 · 零日志上传',
-      heroTitle: '在 AI Agent 一夜烧掉 $500 之前，直接拉下预算熔断闸刀。',
-      heroDesc: '内置 <strong>2026 年 12 月最新 12 大模型官方费率</strong>（Claude 5.6 / GPT-5.6 / Gemini 3.8），实时模拟多轮上下文二次方费用曲线；拖拽真实 <code>.jsonl</code> 会话日志揪出死循环和缓存失效点；配合<strong>零依赖本地 HTTP 429 预算熔断反向代理</strong>锁死每日花费上限。',
-      heroTry: '立即体验可视化大屏 ↓',
-      heroBundle: '💎 3合1 AI工程全家桶 ($39.99 · 立省 $23)',
-      tabSim: '1. 上下文二次方费用模拟器',
-      tabForensics: '2. JSONL 会话日志跑飞取证',
-      tabXray: '3. Prompt X光与一键瘦身',
+      brandSub: 'AI Agent 成本取证大屏 · JSONL 日志解析 · 本地 HTTP 429 预算熔断代理',
+      navPro: 'Pro 熔断代理 · 首发 $14.99 (码: LAUNCH7)',
+      heroPill: '2026-12-27 官方费率实测核验 · 日志纯本地解析 · 绝不上传业务内容',
+      heroTitle: '用可复现的本地 HTTP 429 预算熔断代理，锁死 AI Agent 账单上限。',
+      heroDesc: '内置 <strong>2026 年 12 月 27 日核验的 13 个官方模型费率</strong>（Claude 5.6/5.2/5.5、OpenAI GPT-6.3/6.2/6.1/6、Gemini 4/3.8），精确计入缓存写入与长上下文跳档（Haiku 5.5 超 100K 涨 5 倍、GPT-6 超 272K 输入翻倍），本地解析 <code>.jsonl</code> 日志并配合<strong>零依赖本地 HTTP 429 熔断代理</strong>执行硬上限。',
+      heroTry: '立即体验费用模拟器 ↓',
+      heroBundle: '💎 3合1 全家桶 ($39.99)',
+      tabSim: '1. 上下文与缓存费用模拟',
+      tabForensics: '2. JSONL 会话日志取证',
+      tabXray: '3. Prompt X光与瘦身',
       tabBreaker: '4. HTTP 429 熔断代理配置',
       kpiUnopt: '未优化月均烧钱',
       kpiOpt: 'TokenGuard 优化后',
       kpiSave: '每月 / 每年省下',
-      kpiCliff: '峰值上下文 / 200K 悬崖',
+      kpiCliff: '峰值上下文 / 长上下文计价档',
       simParams: '工作负载与降本杠杆',
-      btnCiPreset: '🔥 模拟 CI 跑飞惨案',
-      lblModel: '主力推理模型（2026年12月费率）',
+      btnCiPreset: '🔥 模拟 CI 跑飞负载',
+      lblModel: '主力推理模型（2026/12/27 官方费率）',
       lblPrefix: '系统提示词 + MCP 工具定义',
       lblTurns: '单次 Agent 会话轮数',
       lblDelta: '每轮新增上下文（代码/日志）',
@@ -155,15 +181,15 @@
       lblCompact: '自动 <code>/compact</code> 上下文压缩频率',
       lblRoute: '常规步骤路由到轻量模型比例',
       chartCurveTitle: '单次会话累计花费曲线（第 1 轮 → 第 N 轮）',
-      chartCurveSub: '红线：无压缩二次方上下文账单暴涨 · 绿线：缓存 + 自动压缩 + 分层路由',
-      matrixTitle: '12 大主流模型月度账单全自动排名（同等负载）',
+      chartCurveSub: '红线：无压缩 + 长上下文跳档账单 · 绿线：缓存读写 + 自动压缩 + 分层路由',
+      matrixTitle: '13 大官方模型月度账单对比（2026-12-27 核验费率）',
       forInputTitle: '拖入或粘贴 Claude Code / API <code>.jsonl</code> 会话日志',
-      btnDemoRunaway: '🔥 加载 CI 死循环烧钱案例',
+      btnDemoRunaway: '🔥 加载 CI 死循环案例',
       btnDemoHealthy: '✅ 加载高缓存健康会话',
-      dropHint: '📂 拖拽 <code>~/.claude/projects/.../*.jsonl</code> 到这里或粘贴在下方（100% 本地解析不上传）',
+      dropHint: '📂 拖拽 <code>~/.claude/projects/.../*.jsonl</code> 到这里或粘贴（日志纯本地解析不上传）',
       btnAnalyzeLog: '🔍 启动成本取证',
-      btnExportReport: '⬇ 导出 CTO/团队降本报告 (.md)',
-      forChartTitle: '逐轮花费尖峰与死循环自动检测',
+      btnExportReport: '⬇ 导出 FinOps 报告 (.md)',
+      forChartTitle: '逐轮花费尖峰与死循环检测',
       xrayInTitle: '粘贴臃肿的 <code>CLAUDE.md</code>、系统提示词或 MCP Schema',
       btnSamplePrompt: '加载臃肿示例',
       btnCompress: '✂️ 一键安全瘦身压缩',
@@ -172,13 +198,13 @@
       xrayCompressedPreview: '压缩后预览',
       brkTitle: '本地 HTTP 429 预算熔断代理策略',
       brkSub: '为 Pro 版内置的零依赖代理防火墙 <code>tokenguard-proxy.mjs</code> 配置日上限、会话上限与重试死循环熔断规则。',
-      proTag: '旗舰 DEVFINOPS 运行时 · 买断 $29.99 · 第一天就省回本',
-      proTitle: '今晚就部署零依赖本地 LLM 预算熔断代理防火墙',
-      proDesc: '彻底杜绝 CI 或自主 Agent 跑飞一夜烧掉上千美元，全套自动化集成测试通过：',
-      proCta: '获取 TokenGuard 2027 Pro →',
-      bunTag: '最高性价比 · 直省 $23（6.3 折）',
+      proTag: '7 天首发优惠 (12/27–1/3) · 首批限 10 名 · 码: LAUNCH7',
+      proTitle: '在开发机与 CI 部署零依赖本地 HTTP 429 预算熔断代理',
+      proDesc: '从浏览器手动估算升级为本地运行时自动拦截，含可复现预算上限测试套件：',
+      proCta: '获取 TokenGuard Pro ($14.99 首发) →',
+      bunTag: '3合1 开发者全家桶 · 买断 $39.99',
       bunTitle: '💎 2027 AI 工程全栈三合一全家桶',
-      bunDesc: '一套打齐「成本熔断 + MCP 安全防泄密 + 多 IDE 规范同步」三大生产刚需：',
+      bunDesc: '一套包含 AgentRules Pro + MCPShield Pro + TokenGuard Pro：',
       bunCta: '入手三合一全家桶 ($39.99) →'
     }
   };
@@ -252,30 +278,38 @@
     let totalOut = 0;
     let peakCtx = prefix;
     let curOptCtx = prefix;
+    let crossedLongCliff = false;
 
     for (let t = 1; t <= turns; t++) {
-      // Unoptimized turn: full unbounded history resent uncached
+      // Unoptimized turn: full unbounded history resent uncached, with real per-model long-context tiers
       const unoptCtx = prefix + (t - 1) * (delta + outTok);
       peakCtx = Math.max(peakCtx, unoptCtx);
-      const unoptTurnCost = (unoptCtx * model.input + outTok * model.output) / 1_000_000;
+      const uRate = effectiveRates(model, unoptCtx);
+      if (uRate.isLong) crossedLongCliff = true;
+      const unoptTurnCost = (unoptCtx * uRate.input + outTok * uRate.output) / 1_000_000;
       unoptCum += unoptTurnCost;
       unoptInTotal += unoptCtx;
       totalOut += outTok;
       unoptCurve.push(unoptCum);
 
-      // Optimized turn: optional auto-compact + prompt cache + smart model routing
+      // Optimized turn: optional auto-compact + real cache write (1.25x) / cache read + smart routing
       if (compactEvery > 0 && t > 1 && (t - 1) % compactEvery === 0) {
         curOptCtx = prefix + Math.round((curOptCtx - prefix) * 0.35);
       }
-      const cachedPart = t === 1 ? 0 : Math.round(curOptCtx * cacheRate);
-      const freshPart = Math.max(0, curOptCtx - cachedPart);
+      const oRate = effectiveRates(model, curOptCtx);
+      const cRate = effectiveRates(cheap, curOptCtx);
+
+      const cachedReadPart = t === 1 ? 0 : Math.round(curOptCtx * cacheRate);
+      const cacheWritePart = cacheRate > 0 ? Math.max(0, curOptCtx - cachedReadPart) : 0;
+      const freshUncachedPart = cacheRate > 0 ? 0 : curOptCtx;
 
       const primaryWeight = 1 - routePct;
-      const effIn = primaryWeight * model.input + routePct * cheap.input;
-      const effCache = primaryWeight * model.cacheRead + routePct * cheap.cacheRead;
-      const effOut = primaryWeight * model.output + routePct * cheap.output;
+      const effIn = primaryWeight * oRate.input + routePct * cRate.input;
+      const effWrite = primaryWeight * oRate.cacheWrite + routePct * cRate.cacheWrite;
+      const effRead = primaryWeight * oRate.cacheRead + routePct * cRate.cacheRead;
+      const effOut = primaryWeight * oRate.output + routePct * cRate.output;
 
-      const optTurnCost = (freshPart * effIn + cachedPart * effCache + outTok * effOut) / 1_000_000;
+      const optTurnCost = (freshUncachedPart * effIn + cacheWritePart * effWrite + cachedReadPart * effRead + outTok * effOut) / 1_000_000;
       optCum += optTurnCost;
       optInTotal += curOptCtx;
       optCurve.push(optCum);
@@ -283,7 +317,7 @@
       curOptCtx += delta + outTok;
     }
 
-    return { unoptSession: unoptCum, optSession: optCum, unoptCurve, optCurve, unoptInTotal, optInTotal, totalOut, peakCtx };
+    return { unoptSession: unoptCum, optSession: optCum, unoptCurve, optCurve, unoptInTotal, optInTotal, totalOut, peakCtx, crossedLongCliff };
   }
 
   function drawCurveCanvas(unoptCurve, optCurve) {
@@ -400,11 +434,18 @@
     document.getElementById('kpi-save-val').textContent = `${fmtMoney(moSave)} / mo`;
     document.getElementById('kpi-save-sub').textContent = `${fmtMoney(moSave * 12, 0)} / year saved (${pctSave}%)`;
     document.getElementById('kpi-cliff-val').textContent = `${Math.round(sim.peakCtx / 1000)}K tok`;
-    document.getElementById('kpi-cliff-sub').textContent = sim.peakCtx > 200000 ? '⚠️ Crosses 200K long-context surcharge cliff!' : 'Under 200K long-context tier';
+    if (model.longThreshold) {
+      const kThresh = Math.round(model.longThreshold / 1000);
+      document.getElementById('kpi-cliff-sub').textContent = sim.crossedLongCliff
+        ? `⚠️ Crosses ${kThresh}K long-context tier (${model.longInMult}x in / ${model.longOutMult}x out)!`
+        : `Under ${kThresh}K long-context threshold (${model.note})`;
+    } else {
+      document.getElementById('kpi-cliff-sub').textContent = `Flat standard rate across 1M context (${model.note})`;
+    }
 
     drawCurveCanvas(sim.unoptCurve, sim.optCurve);
 
-    // 12-Model ranking table
+    // 13-Model ranking table
     const rows = MODELS.map((m) => {
       const s = simulateModel(m, params);
       return { m, moU: s.unoptSession * monthlyMult, moO: s.optSession * monthlyMult };
@@ -415,7 +456,7 @@
       const tr = document.createElement('tr');
       if (r.m.id === model.id) tr.className = 'active-row';
       const pct = r.moU > 0 ? Math.round(((r.moU - r.moO) / r.moU) * 100) : 0;
-      tr.innerHTML = `<td><strong>${r.m.name}</strong></td><td><code>$${r.m.input} / $${r.m.output} / $${r.m.cacheRead}</code></td><td>${fmtMoney(r.moU)}</td><td><strong>${fmtMoney(r.moO)}</strong></td><td class="save-badge">-${pct}%</td>`;
+      tr.innerHTML = `<td><strong>${r.m.name}</strong> <span style="opacity:.65;font-size:11px">(${r.m.note})</span></td><td><code>$${r.m.input} / $${r.m.output} / $${r.m.cacheRead}</code></td><td>${fmtMoney(r.moU)}</td><td><strong>${fmtMoney(r.moO)}</strong></td><td class="save-badge">-${pct}%</td>`;
       els.tableBody.appendChild(tr);
     }
   }
@@ -470,6 +511,7 @@
     const turns = [];
     let totalCost = 0;
     let totalIn = 0;
+    let totalCacheWrite = 0;
     let totalCache = 0;
     let totalOut = 0;
     let loopStreak = 0;
@@ -481,13 +523,15 @@
       try { obj = JSON.parse(rawLines[i]); } catch { continue; }
       const u = obj.usage || obj.message?.usage || obj;
       const inTok = Number(u.input_tokens || u.prompt_tokens || 0);
+      const cacheWrite = Number(u.cache_creation_input_tokens || 0);
       const cacheRead = Number(u.cache_read_input_tokens || u.cached_tokens || 0);
       const outTok = Number(u.output_tokens || u.completion_tokens || 0);
-      if (inTok + cacheRead + outTok === 0) continue;
+      if (inTok + cacheWrite + cacheRead + outTok === 0) continue;
 
       const modelStr = String(obj.model || obj.message?.model || 'claude-sonnet-5-6').toLowerCase();
-      const m = MODELS.find((x) => modelStr.includes(x.id) || modelStr.includes(x.name.toLowerCase())) || (modelStr.includes('opus') ? MODELS[1] : MODELS[0]);
-      const cost = (inTok * m.input + cacheRead * m.cacheRead + outTok * m.output) / 1_000_000;
+      const m = MODELS.find((x) => modelStr.includes(x.id) || modelStr.includes(x.name.toLowerCase())) || (modelStr.includes('opus') ? MODELS[0] : MODELS[1]);
+      const r = effectiveRates(m, inTok + cacheWrite + cacheRead);
+      const cost = (inTok * r.input + cacheWrite * r.cacheWrite + cacheRead * r.cacheRead + outTok * r.output) / 1_000_000;
 
       const action = String(obj.action || obj.type || '');
       if (action && action === prevAction) {
@@ -500,9 +544,10 @@
 
       totalCost += cost;
       totalIn += inTok;
+      totalCacheWrite += cacheWrite;
       totalCache += cacheRead;
       totalOut += outTok;
-      turns.push({ idx: turns.length + 1, cost, inTok, cacheRead, outTok, isSpike: false, action });
+      turns.push({ idx: turns.length + 1, cost, inTok, cacheWrite, cacheRead, outTok, isSpike: false, action });
     }
 
     const avgCost = turns.length ? totalCost / turns.length : 0;
@@ -510,9 +555,10 @@
       if (t.cost > avgCost * 1.45 && t.cacheRead === 0) t.isSpike = true;
     });
 
-    const cacheHitRate = totalIn + totalCache > 0 ? Math.round((totalCache / (totalIn + totalCache)) * 100) : 0;
+    const totalPromptTok = totalIn + totalCacheWrite + totalCache;
+    const cacheHitRate = totalPromptTok > 0 ? Math.round((totalCache / totalPromptTok) * 100) : 0;
     els.forTotalBadge.textContent = fmtMoney(totalCost);
-    els.forSummary.textContent = `${turns.length} billed turns · Cache Hit: ${cacheHitRate}% · Uncached Input: ${(totalIn / 1000).toFixed(0)}K · Output: ${(totalOut / 1000).toFixed(0)}K`;
+    els.forSummary.textContent = `${turns.length} billed turns · Cache Hit: ${cacheHitRate}% · Uncached+Write: ${((totalIn + totalCacheWrite) / 1000).toFixed(0)}K · Output: ${(totalOut / 1000).toFixed(0)}K`;
 
     // Draw Spike Bar Chart
     const canvas = els.spikeCanvas;
@@ -829,10 +875,21 @@ In order to make sure our code stays maintainable over time, it is very importan
     applyLang('zh');
   }
 
+  ['btn-analyze-jsonl', 'btn-export-report', 'btn-compress', 'btn-copy-compressed', 'btn-copy-brk', 'btn-dl-brk', 'btn-ci-preset'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => {
+      if (!coreActionTracked) { coreActionTracked = true; trackEvent('core_action', id); }
+    });
+  });
+  document.querySelectorAll('a[data-cta]').forEach((a) => {
+    a.addEventListener('click', () => trackEvent('cta_click', a.dataset.cta || 'gumroad'));
+  });
+
   els.jsonlInput.value = makeDemoRunawayJsonl();
   els.promptInput.value = SAMPLE_BLOATED_PROMPT;
   renderSimulator();
   analyzeJsonl();
   runXray();
   renderBreakerConfig();
+  trackEvent('page_view');
 })();

@@ -31,7 +31,7 @@
         </div>
         <button type="button" id="currency-toggle" class="icon-btn" title="Toggle USD / JPY">USD $</button>
         <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
-        <a href="https://singguge.gumroad.com/l/tokenguard-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="navPro">Get Proxy Firewall ($29.99)</a>
+        <a href="https://singguge.gumroad.com/l/tokenguard-2027-pro/LAUNCH7?utm_source=tokenguard_app&utm_medium=nav" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-cta="tokenguard_pro" data-i18n="navPro">Pro Proxy · $14.99 Launch (Code: LAUNCH7)</a>
       </div>
     </div>
   </header>
@@ -39,12 +39,13 @@
   <main class="container">
     <section class="hero">
       <div class="hero-copy">
-        <span class="pill" data-i18n="heroPill">Dec 2026 Verified Model Rates · 100% Local Canvas Telemetry · Zero Upload</span>
-        <h1 data-i18n="heroTitle">Stop Runaway AI Agent Bills Before They Burn $500 Overnight.</h1>
-        <p class="hero-desc" data-i18n="heroDesc">Simulate quadratic multi-turn context growth across <strong>12 verified Dec 2026 models</strong> (Claude 5.6, GPT-5.6/5.4, Gemini 3.8), drop real <code>.jsonl</code> session logs to catch cache-miss &amp; retry loops, compress bloated prefixes, and arm a <strong>real zero-dependency HTTP 429 Budget Circuit-Breaker Proxy</strong>.</p>
+        <span class="pill" data-i18n="heroPill">Verified Official Pricing (Dec 27, 2026) · 100% Local Log Parsing · Zero Log Upload</span>
+        <h1 data-i18n="heroTitle">Stop Runaway AI Agent Bills Before They Burn Your API Budget Overnight.</h1>
+        <p class="hero-desc" data-i18n="heroDesc">Model multi-turn context growth, cache writes, and long-context surcharges across <strong>13 verified Dec 27, 2026 official models</strong> (Claude 5.6/5.2/5.5, OpenAI GPT-6.3/6.2/6.1/6, Gemini 4/3.8), audit real <code>.jsonl</code> logs locally, and enforce hard spend limits with a <strong>zero-dependency local HTTP 429 proxy</strong>.</p>
         <div class="hero-cta-row">
           <a href="#workbench" class="btn btn-primary" data-i18n="heroTry">Launch Live Simulator ↓</a>
-          <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="heroBundle">💎 3-in-1 Suite Bundle ($39.99 · Save $23)</a>
+          <a href="https://github.com/singguge-cpu/tokenguard-2027/blob/main/test/repro-budget-cap.mjs" target="_blank" rel="noopener" class="btn btn-outline">🧪 Run Reproducible HTTP 429 Test</a>
+          <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027?utm_source=tokenguard_app&utm_medium=hero" target="_blank" rel="noopener" class="btn btn-gold" data-cta="suite_3in1" data-i18n="heroBundle">💎 3-in-1 Suite ($39.99)</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -52,9 +53,17 @@
       </div>
     </section>
 
+    <div class="card" style="margin-bottom:18px;padding:12px 16px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+      <span><strong>Official Pricing Sources (Verified 2026-12-27):</strong>
+        <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a> (Opus/Sonnet 5.6 1M flat; Haiku 5.5 &gt;100K = 5x) ·
+        <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI</a> (GPT-6 &gt;272K = 2x in / 1.5x out) ·
+        <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google Gemini</a> (<code>gemini-3.8-flash</code> doubles $0.75→$1.50 Jan 1, 2027; Gemini 4 1.25x cache write Jan 12)
+      </span>
+    </div>
+
     <nav id="workbench" class="wb-nav" role="tablist">
-      <button type="button" class="wb-btn active" data-wb="sim" data-i18n="tabSim">1. Quadratic Cost &amp; Cache Simulator</button>
-      <button type="button" class="wb-btn" data-wb="forensics" data-i18n="tabForensics">2. JSONL Session Log Forensics</button>
+      <button type="button" class="wb-btn active" data-wb="sim" data-i18n="tabSim">1. Context &amp; Cache Simulator</button>
+      <button type="button" class="wb-btn" data-wb="forensics" data-i18n="tabForensics">2. JSONL Log Forensics</button>
       <button type="button" class="wb-btn" data-wb="xray" data-i18n="tabXray">3. Prompt X-Ray &amp; Token Diet</button>
       <button type="button" class="wb-btn" data-wb="breaker" data-i18n="tabBreaker">4. HTTP 429 Circuit-Breaker Config</button>
     </nav>
@@ -78,9 +87,9 @@
           <span class="kpi-sub" id="kpi-save-sub">0% cost reduction</span>
         </div>
         <div class="kpi-card kpi-gold">
-          <span class="kpi-label" data-i18n="kpiCliff">Peak Context / 200K Cliff</span>
+          <span class="kpi-label" data-i18n="kpiCliff">Peak Context / Long-Context Tier</span>
           <strong id="kpi-cliff-val">0K tok</strong>
-          <span class="kpi-sub" id="kpi-cliff-sub">Safe context zone</span>
+          <span class="kpi-sub" id="kpi-cliff-sub">Flat standard rate</span>
         </div>
       </div>
 
@@ -92,7 +101,7 @@
           </div>
 
           <div class="field">
-            <label for="model-select" data-i18n="lblModel">Primary Reasoning Model (Dec 2026 Rates)</label>
+            <label for="model-select" data-i18n="lblModel">Primary Model (Verified Dec 27, 2026)</label>
             <select id="model-select"></select>
           </div>
 
@@ -150,7 +159,7 @@
             <div class="card-head">
               <div>
                 <h2 data-i18n="chartCurveTitle">Cumulative Session Cost Curve (Turn 1 → N)</h2>
-                <p class="muted" data-i18n="chartCurveSub">Red: Unbounded quadratic input growth · Emerald: Prompt Cache + Auto-Compact + Smart Routing</p>
+                <p class="muted" data-i18n="chartCurveSub">Red: Unbounded input growth + long-context cliffs · Emerald: Cache writes/reads + Auto-Compact + Routing</p>
               </div>
               <div class="legend">
                 <span class="leg-item"><i class="dot dot-red"></i>Unoptimized</span>
@@ -162,15 +171,15 @@
 
           <div class="card table-card">
             <div class="card-head">
-              <h2 data-i18n="matrixTitle">12-Model Monthly Cost Ranking (Same Workload)</h2>
-              <span class="chip" id="matrix-badge">Dec 2026 Official Rates</span>
+              <h2 data-i18n="matrixTitle">13-Model Monthly Cost Comparison (Official Dec 27, 2026 Rates)</h2>
+              <span class="chip" id="matrix-badge">Verified 2026-12-27</span>
             </div>
             <div class="table-wrap">
               <table class="price-table">
                 <thead>
                   <tr>
-                    <th>Model</th>
-                    <th>In / Out / Cache ($/1M)</th>
+                    <th>Model (Long-Context Rule)</th>
+                    <th>In / Out / CacheRead ($/1M)</th>
                     <th>Unoptimized / mo</th>
                     <th>Optimized / mo</th>
                     <th>Savings</th>
@@ -197,12 +206,12 @@
           </div>
           <label class="dropzone" id="dropzone">
             <input type="file" id="jsonl-file" accept=".jsonl,.json,.log,.txt" hidden />
-            <span data-i18n="dropHint">📂 Drag &amp; drop a <code>~/.claude/projects/.../*.jsonl</code> file here, or paste lines below (processed 100% locally)</span>
+            <span data-i18n="dropHint">📂 Drag &amp; drop a <code>~/.claude/projects/.../*.jsonl</code> file here, or paste lines below (parsed 100% locally)</span>
           </label>
           <textarea id="jsonl-input" class="code-input" rows="11" spellcheck="false"></textarea>
           <div class="action-row">
             <button type="button" id="btn-analyze-jsonl" class="btn btn-primary btn-sm" data-i18n="btnAnalyzeLog">🔍 Run Cost Forensics</button>
-            <button type="button" id="btn-export-report" class="btn btn-outline btn-sm" data-i18n="btnExportReport">⬇ Export Executive FinOps Report (.md)</button>
+            <button type="button" id="btn-export-report" class="btn btn-outline btn-sm" data-i18n="btnExportReport">⬇ Export FinOps Report (.md)</button>
           </div>
         </div>
 
@@ -269,7 +278,7 @@
             <label for="cfg-action">On Budget Threshold Exceeded</label>
             <select id="cfg-action">
               <option value="block_429" selected>Hard Trip: Return HTTP 429 Budget Circuit Breaker</option>
-              <option value="downgrade">Smart Downgrade: Route to Haiku 5.5 / GPT-5 Mini</option>
+              <option value="downgrade">Smart Downgrade: Route to Haiku 5.5 / GPT-6 Luna</option>
               <option value="warn_only">Shadow Audit: Log Alert + Allow Request</option>
             </select>
           </div>
@@ -288,41 +297,64 @@
       </div>
     </section>
 
+    <!-- FREE VS PRO WORKFLOW COMPARISON -->
+    <section class="card" style="margin-top:24px;padding:22px;">
+      <h2 style="margin:0 0 10px 0;">Free Web Studio vs. TokenGuard Pro — Exact Workflow Difference</h2>
+      <p class="muted" style="margin:0 0 14px 0;">The Free Studio helps you model costs and inspect past logs manually. TokenGuard Pro adds the actual local HTTP proxy, CLI batch auditor, and Claude Code hook that stop runaway spend at runtime.</p>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Workflow Step</th>
+              <th>Free Web Studio (This Page)</th>
+              <th>TokenGuard 2027 Pro ($29.99 · $14.99 Launch)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cost Modeling</strong></td><td>Interactive browser simulator (13 verified models)</td><td>Same offline HTML + live per-request metering on localhost</td></tr>
+            <tr><td><strong>Runtime Spend Cutoff</strong></td><td>Generates config JSON only (no local server)</td><td>Runs <code>tokenguard-proxy.mjs</code> — returns hard <code>HTTP 429</code> when daily/session USD cap or retry loop trips</td></tr>
+            <tr><td><strong>Log Forensics</strong></td><td>Manual drag-and-drop 1 <code>.jsonl</code> file at a time</td><td><code>tokenguard-audit.mjs</code> batch-scans all <code>~/.claude/projects/**/*.jsonl</code> &amp; exports CSV/MD reports</td></tr>
+            <tr><td><strong>Verification</strong></td><td>Visual charts in browser</td><td>Includes reproducible <code>node test/repro-budget-cap.mjs</code> benchmark &amp; <code>node --test</code> integration suite</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- PRO SUITE & 3-IN-1 BUNDLE -->
     <section class="pro-grid">
       <div class="card pro-main">
-        <span class="pill pill-cyan" data-i18n="proTag">FLAGSHIP DEVFINOPS RUNTIME · ONE-TIME $29.99 · PAYS FOR ITSELF DAY 1</span>
-        <h2 data-i18n="proTitle">Deploy the Real Zero-Dep LLM Budget Circuit-Breaker Proxy Tonight</h2>
-        <p class="muted" data-i18n="proDesc">Don't wake up to a ¥150,000 / $1,000 CI LLM bill. TokenGuard 2027 Pro ships real, unit-tested production infrastructure with zero SaaS fees:</p>
+        <span class="pill pill-cyan" data-i18n="proTag">7-DAY LAUNCH OFFER (DEC 27 – JAN 3) · FIRST 10 BUYERS · CODE: LAUNCH7</span>
+        <h2 data-i18n="proTitle">Run the Local Zero-Dep HTTP 429 LLM Budget Circuit-Breaker Proxy</h2>
+        <p class="muted" data-i18n="proDesc">Move from manual browser estimates to automated runtime spend enforcement on your dev machine or CI runner:</p>
         <ul class="pro-list">
-          <li data-i18n="pf1">⚡ <strong>Real Local HTTP Reverse Proxy Firewall (<code>tokenguard-proxy.mjs</code>)</strong> — Point <code>ANTHROPIC_BASE_URL</code> or <code>OPENAI_BASE_URL</code> at localhost:4747; enforces hard daily/session USD caps, stops retry loops with <code>HTTP 429</code>, logs every turn to JSONL &amp; serves a live local spend dashboard (<code>/dashboard</code>)</li>
-          <li data-i18n="pf2">📊 <strong>Session Log Forensics CLI (<code>tokenguard-audit.mjs</code>)</strong> — Scans <code>~/.claude/projects/**/*.jsonl</code> or CI logs and exports Markdown + CSV CFO/CTO cost reports</li>
-          <li data-i18n="pf3">🔔 <strong>Claude Code Context-Bloat Guard Hook (<code>budget-guard-hook.mjs</code>)</strong> — Warns/blocks when sessions exceed token bloat thresholds without <code>/compact</code></li>
-          <li data-i18n="pf4">🧪 <strong>Full Automated Integration Test Suite (<code>node --test</code>) + GitHub Actions CI Spend Guard + Japanese Enterprise FinOps Guide + Offline HTML Studio</strong></li>
+          <li data-i18n="pf1">⚡ <strong>Local HTTP Reverse Proxy Firewall (<code>tokenguard-proxy.mjs</code>)</strong> — Point <code>ANTHROPIC_BASE_URL</code> or <code>OPENAI_BASE_URL</code> at localhost:4747; enforces hard daily/session USD caps, trips on retry loops with <code>HTTP 429</code>, logs every turn to JSONL &amp; serves <code>/dashboard</code></li>
+          <li data-i18n="pf2">📊 <strong>Batch Log Forensics CLI (<code>tokenguard-audit.mjs</code>)</strong> — Scans <code>~/.claude/projects/**/*.jsonl</code> or CI logs and exports Markdown + CSV cost reports with verified Dec 27, 2026 rates</li>
+          <li data-i18n="pf3">🔔 <strong>Claude Code Context-Bloat Guard Hook (<code>budget-guard-hook.mjs</code>)</strong> — Warns/blocks when sessions grow past your context threshold without <code>/compact</code></li>
+          <li data-i18n="pf4">🧪 <strong>Reproducible Budget-Cap Benchmark + <code>node --test</code> Suite + GitHub Actions CI Guard + Japanese FinOps Guide + Offline HTML Studio</strong></li>
         </ul>
         <div class="pro-buy-row">
-          <div><span class="strike">$79</span> <strong class="big-price">$29.99</strong> <span class="muted">one-time</span></div>
+          <div><span class="strike">$29.99</span> <strong class="big-price">$14.99</strong> <span class="muted">7-day launch (code <code>LAUNCH7</code>, first 10 buyers through Jan 3)</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a href="https://singguge.gumroad.com/l/tokenguard-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-i18n="proCta">Get TokenGuard 2027 Pro →</a>
-            <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027" target="_blank" rel="noopener" class="btn btn-outline btn-lg">🎁 Free Cheat-Sheet ($0+)</a>
+            <a href="https://singguge.gumroad.com/l/tokenguard-2027-pro/LAUNCH7?utm_source=tokenguard_app&utm_medium=cta" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-cta="tokenguard_pro" data-i18n="proCta">Get TokenGuard Pro ($14.99 Launch) →</a>
+            <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027?utm_source=tokenguard_app&utm_medium=free" target="_blank" rel="noopener" class="btn btn-outline btn-lg" data-cta="dev_quickstart">🎁 Free Dev Starter Kit ($0+)</a>
           </div>
         </div>
       </div>
 
       <div class="card bundle-card">
-        <span class="pill pill-gold" data-i18n="bunTag">BEST VALUE · SAVE $23 (37% OFF)</span>
+        <span class="pill pill-gold" data-i18n="bunTag">3-IN-1 DEV SUITE · $39.99 ONE-TIME</span>
         <h2 data-i18n="bunTitle">💎 Complete 2027 AI Engineering Suite (3-in-1 Bundle)</h2>
-        <p class="muted" data-i18n="bunDesc">Everything a solo founder or engineering team needs to ship fast, stay secure, and cap AI spend forever:</p>
+        <p class="muted" data-i18n="bunDesc">All three developer kits in one download — AgentRules Pro + MCPShield Pro + TokenGuard Pro:</p>
         <ul class="bundle-list">
-          <li>⚡ <strong>TokenGuard 2027 Pro</strong> ($29.99 value) — Budget Proxy Firewall + Forensics CLI</li>
-          <li>🛡️ <strong>MCPShield 2027 Pro</strong> ($19.99 value) — Security CLI + <code>PreToolUse</code> Guard Hooks</li>
-          <li>🧩 <strong>AgentRules 2027 Pro</strong> ($12.99 value) — 12 Stack Packs + 24 Slash Commands + Sync CLI</li>
-          <li>🎁 <strong>Bonus:</strong> EN + JP Playbooks &amp; All 3 Offline Air-Gapped HTML Studios</li>
+          <li>🧩 <strong>AgentRules 2027 Pro</strong> ($12.99 regular) — 12 Stack Packs + 24 Slash Commands + Sync CLI</li>
+          <li>⚡ <strong>TokenGuard 2027 Pro</strong> ($29.99 regular) — Budget Proxy Firewall + Forensics CLI</li>
+          <li>🛡️ <strong>MCPShield 2027 Pro</strong> ($19.99 regular) — Security CLI + <code>PreToolUse</code> Guard Hooks</li>
+          <li>🎁 <strong>Included:</strong> EN + JP Playbooks &amp; All 3 Offline HTML Studios</li>
         </ul>
         <div class="bundle-price">
-          <span class="strike">$62.97</span> <strong class="big-price gold-txt">$39.99</strong> <span class="muted">lifetime</span>
+          <span class="strike">$62.97</span> <strong class="big-price gold-txt">$39.99</strong> <span class="muted">regular total $62.97</span>
         </div>
-        <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027" target="_blank" rel="noopener" class="btn btn-gold btn-lg btn-full" data-i18n="bunCta">Get Complete 3-in-1 Suite ($39.99) →</a>
+        <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027?utm_source=tokenguard_app&utm_medium=bundle" target="_blank" rel="noopener" class="btn btn-gold btn-lg btn-full" data-cta="suite_3in1" data-i18n="bunCta">Get Complete 3-in-1 Suite ($39.99) →</a>
         <p class="tiny-note">Instant Gumroad ZIP download · Commercial team license · Zero subscriptions</p>
       </div>
     </section>
@@ -330,12 +362,12 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>TokenGuard Studio 2027 · 100% client-side FinOps telemetry — zero logs leave your browser.</span>
+      <span>TokenGuard Studio 2027 · Your prompts &amp; JSONL logs stay 100% in your browser (never uploaded). Anonymous visit/action counts only.</span>
       <div class="footer-links">
         <a href="https://github.com/singguge-cpu/tokenguard-2027" target="_blank" rel="noopener">GitHub (MIT)</a>
-        <a href="https://singguge-cpu.github.io/mcpshield-2027/" target="_blank" rel="noopener">MCPShield</a>
-        <a href="https://agent-rules-2027-977732096673.us-east1.run.app" target="_blank" rel="noopener">AgentRules</a>
-        <a href="https://singguge.gumroad.com" target="_blank" rel="noopener">Gumroad Store</a>
+        <a href="https://agent-rules-2027-977732096673.us-east1.run.app/?utm_source=tokenguard_app" target="_blank" rel="noopener">AgentRules (P0)</a>
+        <a href="https://singguge-cpu.github.io/mcpshield-2027/?utm_source=tokenguard_app" target="_blank" rel="noopener">MCPShield (P2)</a>
+        <a href="https://singguge.gumroad.com/?utm_source=tokenguard_app" target="_blank" rel="noopener">Gumroad Store</a>
       </div>
     </div>
   </footer>
