@@ -43,36 +43,36 @@
 
   const I18N = {
     en: {
-      brandSub: 'AI Agent FinOps Telemetry, JSONL Forensics & Local Budget Circuit-Breaker',
+      brandSub: 'Local AI Coding Cost Inspector, Log Forensics & Budget Cap Proxy',
       navPro: 'Pro Proxy · $14.99 Launch (Code: LAUNCH7)',
-      heroPill: 'Verified Official Pricing (Dec 27, 2026) · 100% Local Log Parsing · Zero Log Upload',
-      heroTitle: 'Stop Runaway AI Agent Bills Before They Burn Your API Budget Overnight.',
-      heroDesc: 'Model multi-turn context growth, cache writes, and long-context surcharges across <strong>13 verified Dec 27, 2026 official models</strong> (Claude 5.6/5.2/5.5, OpenAI GPT-6.3/6.2/6.1/6, Gemini 4/3.8), audit real <code>.jsonl</code> logs locally, and enforce hard spend limits with a <strong>zero-dependency local HTTP 429 proxy</strong>.',
-      heroTry: 'Launch Live Simulator ↓',
+      heroPill: 'Local Log Inspection · Custom or Dec 27, 2026 Official Rates · Zero Log Upload',
+      heroTitle: 'Find out where your AI coding budget went.',
+      heroDesc: 'Inspect your session logs locally, identify expensive retries, and set spending limits before your next run. Includes <strong>13 official API rate sheets checked Dec 27, 2026</strong> (plus custom rate overrides) and a <strong>zero-dependency localhost HTTP 429 budget cap proxy</strong>.',
+      heroTry: 'Inspect Costs & Logs ↓',
       heroBundle: '💎 3-in-1 Suite ($39.99)',
-      tabSim: '1. Context & Cache Simulator',
+      tabSim: '1. Scenario Cost Simulator',
       tabForensics: '2. JSONL Log Forensics',
       tabXray: '3. Prompt X-Ray & Token Diet',
-      tabBreaker: '4. HTTP 429 Circuit-Breaker Config',
-      kpiUnopt: 'Unoptimized Monthly Burn',
-      kpiOpt: 'TokenGuard Optimized Burn',
-      kpiSave: 'Monthly / Annual Savings',
+      tabBreaker: '4. HTTP 429 Proxy Config',
+      kpiUnopt: 'Baseline Scenario (Uncached)',
+      kpiOpt: 'Optimized Scenario',
+      kpiSave: 'Simulated Monthly / Annual Delta',
       kpiCliff: 'Peak Context / Long-Context Tier',
-      simParams: 'Workload & Optimization Levers',
+      simParams: 'Scenario Assumptions & Levers',
       btnCiPreset: '🔥 Simulate Runaway CI',
-      lblModel: 'Primary Model (Verified Dec 27, 2026)',
+      lblModel: 'Reference Model (Checked Dec 27, 2026)',
       lblPrefix: 'System Prompt + MCP Schemas',
       lblTurns: 'Turns per Agent Session',
       lblDelta: 'New Context Added / Turn (files/logs)',
       lblOut: 'Output + Thinking Tokens / Turn',
       lblSessions: 'Agent Sessions / Day (Dev or CI)',
-      optLevers: 'TokenGuard Optimization Levers',
+      optLevers: 'Optimization Levers',
       lblCache: 'Prompt Cache Hit Rate',
       lblCompact: 'Auto-<code>/compact</code> Context Compression',
       lblRoute: 'Offload Routine Turns to Fast/Mini Tier',
-      chartCurveTitle: 'Cumulative Session Cost Curve (Turn 1 → N)',
-      chartCurveSub: 'Red: Unbounded input growth + long-context cliffs · Emerald: Cache writes/reads + Auto-Compact + Routing',
-      matrixTitle: '13-Model Monthly Cost Comparison (Official Dec 27, 2026 Rates)',
+      chartCurveTitle: 'Scenario Simulation: Cumulative Session Cost (Turn 1 → N)',
+      chartCurveSub: 'Assumptions: Red curve models resending full growing history with 0% cache and no compaction/truncation. Actual bills vary with caching, compaction, sliding windows, and tool trimming.',
+      matrixTitle: '13-Model Scenario Comparison (Rates Checked Dec 27, 2026)',
       forInputTitle: 'Drop or Paste Claude Code / API <code>.jsonl</code> Log',
       btnDemoRunaway: '🔥 Runaway CI Loop Demo',
       btnDemoHealthy: '✅ Healthy Cached Session',
@@ -86,48 +86,48 @@
       btnCopyDiet: 'Copy Compressed Prompt',
       xrayOutTitle: 'Token Composition X-Ray & Annual Savings',
       xrayCompressedPreview: 'Compressed Output Preview',
-      brkTitle: 'Local HTTP 429 Budget Circuit-Breaker Policy',
-      brkSub: 'Configure hard spend ceilings &amp; loop detection for the zero-dependency <code>tokenguard-proxy.mjs</code> firewall (included in TokenGuard 2027 Pro).',
+      brkTitle: 'Local HTTP 429 Budget Cap Policy',
+      brkSub: 'Configure spend limits &amp; loop detection for the inspectable single-file Node.js proxy <code>tokenguard-proxy.mjs</code> (included in TokenGuard Pro).',
       proTag: '7-DAY LAUNCH OFFER (DEC 27 – JAN 3) · FIRST 10 BUYERS · CODE: LAUNCH7',
-      proTitle: 'Run the Local Zero-Dep HTTP 429 LLM Budget Circuit-Breaker Proxy',
-      proDesc: 'Move from manual browser estimates to automated runtime spend enforcement on your dev machine or CI runner:',
+      proTitle: 'Set Hard Local Spend Limits Before Your Next AI Coding Run',
+      proDesc: 'Move from inspecting past bills in the browser to automatic local spend caps &amp; batch log audits on your dev machine or CI runner:',
       proCta: 'Get TokenGuard Pro ($14.99 Launch) →',
       bunTag: '3-IN-1 DEV SUITE · $39.99 ONE-TIME',
-      bunTitle: '💎 Complete 2027 AI Engineering Suite (3-in-1 Bundle)',
-      bunDesc: 'All three developer kits in one download — AgentRules Pro + MCPShield Pro + TokenGuard Pro:',
+      bunTitle: '💎 Complete AI Engineering Suite (3-in-1 Bundle)',
+      bunDesc: 'All three developer kits in one download — AgentRules Pro + TokenGuard Pro + MCPShield Pro:',
       bunCta: 'Get Complete 3-in-1 Suite ($39.99) →'
     },
     ja: {
-      brandSub: 'AIエージェント FinOps可視化・JSONLログ解析・ローカルLLM予算遮断プロキシ',
+      brandSub: 'ローカルAIコーディング費用解析・JSONLログ調査・予算上限プロキシ',
       navPro: 'Pro版 初回 $14.99 (コード: LAUNCH7)',
-      heroPill: '2026年12月27日 公式料金確認済 · ログ完全ローカル解析 · 外部送信ゼロ',
-      heroTitle: 'AIエージェントの暴走課金を、ローカルHTTP 429上限遮断で未然に防ぐ。',
-      heroDesc: '<strong>2026年12月27日確認済みの公式13モデル</strong>（Claude 5.6/5.2/5.5・OpenAI GPT-6.3/6.2/6.1/6・Gemini 4/3.8）のキャッシュ書込・長文コンテキスト割増（Haiku 5.5は100K超で5倍、GPT-6系は272K超で入力2倍）を正確に試算。<code>.jsonl</code>ログ解析と<strong>ゼロ依存ローカル HTTP 429 予算遮断プロキシ</strong>に対応。',
-      heroTry: 'シミュレーターを使う ↓',
+      heroPill: 'ローカルログ解析 · 2026/12/27確認済レート＋カスタム単価対応 · 外部送信ゼロ',
+      heroTitle: 'AIコーディングのAPI費用がどこへ消えたか、ローカルで突き止める。',
+      heroDesc: 'セッションログをローカル解析して高コストなリトライを特定し、次回実行前に予算上限を設定できます。<strong>2026年12月27日確認済みの公式13モデル単価</strong>（カスタム単価上書き対応）と<strong>ゼロ依存ローカル HTTP 429 プロキシ</strong>に対応。',
+      heroTry: 'ログ解析・試算を使う ↓',
       heroBundle: '💎 3製品バンドル ($39.99)',
-      tabSim: '1. コンテキスト＆キャッシュ試算',
+      tabSim: '1. シナリオ費用試算',
       tabForensics: '2. JSONLログ暴走解析',
       tabXray: '3. プロンプトX線＆トークン圧縮',
-      tabBreaker: '4. HTTP 429 予算遮断設定',
-      kpiUnopt: '未対策の月額LLM課金',
-      kpiOpt: 'TokenGuard最適化後',
-      kpiSave: '月間 / 年間削減額',
+      tabBreaker: '4. HTTP 429 プロキシ設定',
+      kpiUnopt: '未圧縮・キャッシュ無しシナリオ',
+      kpiOpt: '最適化後シナリオ',
+      kpiSave: '試算上の月間 / 年間差額',
       kpiCliff: '最大コンテキスト / 長文課金境界',
-      simParams: 'ワークロード＆最適化レバー',
+      simParams: '試算前提と最適化レバー',
       btnCiPreset: '🔥 CI暴走を再現',
-      lblModel: 'メイン推論モデル（2026/12/27公式レート）',
+      lblModel: '参照モデル（2026/12/27確認済単価）',
       lblPrefix: 'システムプロンプト＋MCP定義',
       lblTurns: '1セッションあたりターン数',
       lblDelta: '1ターンあたり追加コンテキスト',
       lblOut: '出力＋思考トークン / ターン',
       lblSessions: '1日セッション数（個人 or CI）',
-      optLevers: 'TokenGuard 削減レバー',
+      optLevers: '削減レバー',
       lblCache: 'Prompt Cache ヒット率',
       lblCompact: '自動 <code>/compact</code> コンテキスト圧縮',
       lblRoute: '定型作業を軽量モデルへルーティング',
-      chartCurveTitle: 'セッション累積コスト曲線（ターン1 → N）',
-      chartCurveSub: '赤：未圧縮＋長文割増の課金膨張 ／ 緑：キャッシュ書込/読取＋自動圧縮＋ルーティング',
-      matrixTitle: '公式13モデル 月額コスト比較（2026/12/27確認済レート）',
+      chartCurveTitle: 'シナリオ試算：セッション累積コスト（ターン1 → N）',
+      chartCurveSub: '前提：赤線はキャッシュ無し・圧縮無しで履歴全量を毎ターン再送する仮定モデルです。実際の課金はキャッシュ・圧縮・切捨て等により異なります。',
+      matrixTitle: '13モデル シナリオ比較（2026/12/27確認済単価）',
       forInputTitle: 'Claude Code / API の <code>.jsonl</code> ログをドロップまたは貼付',
       btnDemoRunaway: '🔥 CI暴走ループ例を読込',
       btnDemoHealthy: '✅ キャッシュ健全セッション例',
@@ -141,48 +141,48 @@
       btnCopyDiet: '圧縮済みプロンプトをコピー',
       xrayOutTitle: 'トークン構成X線＆年間削減インパクト',
       xrayCompressedPreview: '圧縮後プレビュー',
-      brkTitle: 'ローカル HTTP 429 予算サーキットブレーカー設定',
-      brkSub: 'Pro版同梱のゼロ依存プロキシ <code>tokenguard-proxy.mjs</code> 用の日次/セッション上限・ループ遮断ルールを生成します。',
+      brkTitle: 'ローカル HTTP 429 予算上限設定',
+      brkSub: 'Pro版同梱の単一ファイル Node.js プロキシ <code>tokenguard-proxy.mjs</code> 用の日次/セッション上限・ループ遮断設定を生成します。',
       proTag: '7日間初回割引 (12/27〜1/3) · 先着10名 · コード: LAUNCH7',
-      proTitle: 'ゼロ依存ローカル HTTP 429 LLM予算遮断プロキシを導入',
-      proDesc: 'ブラウザ上の手動試算から、開発機・CIでのリアルタイム強制遮断へ移行できます：',
+      proTitle: '次回実行前に、ローカルで予算上限を設定する',
+      proDesc: 'ブラウザ上の手動試算から、開発機・CIでの自動上限チェック＆一括ログ解析へ：',
       proCta: 'TokenGuard Pro を入手 ($14.99 初回) →',
       bunTag: '3製品開発スイート · 買い切り $39.99',
-      bunTitle: '💎 2027 AIエンジニアリング完全3点セット',
-      bunDesc: 'AgentRules Pro・MCPShield Pro・TokenGuard Pro を一括収録：',
+      bunTitle: '💎 AIエンジニアリング完全3点セット',
+      bunDesc: 'AgentRules Pro・TokenGuard Pro・MCPShield Pro を一括収録：',
       bunCta: '完全3点セットを入手 ($39.99) →'
     },
     zh: {
-      brandSub: 'AI Agent 成本取证大屏 · JSONL 日志解析 · 本地 HTTP 429 预算熔断代理',
-      navPro: 'Pro 熔断代理 · 首发 $14.99 (码: LAUNCH7)',
-      heroPill: '2026-12-27 官方费率实测核验 · 日志纯本地解析 · 绝不上传业务内容',
-      heroTitle: '用可复现的本地 HTTP 429 预算熔断代理，锁死 AI Agent 账单上限。',
-      heroDesc: '内置 <strong>2026 年 12 月 27 日核验的 13 个官方模型费率</strong>（Claude 5.6/5.2/5.5、OpenAI GPT-6.3/6.2/6.1/6、Gemini 4/3.8），精确计入缓存写入与长上下文跳档（Haiku 5.5 超 100K 涨 5 倍、GPT-6 超 272K 输入翻倍），本地解析 <code>.jsonl</code> 日志并配合<strong>零依赖本地 HTTP 429 熔断代理</strong>执行硬上限。',
-      heroTry: '立即体验费用模拟器 ↓',
+      brandSub: '本地 AI 编程账单定位 · JSONL 日志取证 · 本地预算上限代理',
+      navPro: 'Pro 代理 · 首发 $14.99 (码: LAUNCH7)',
+      heroPill: '纯本地日志排查 · 2026-12-27 核对费率 + 自定义费率 · 零内容上传',
+      heroTitle: '一眼查清你的 AI 编程 API 预算花在了哪里。',
+      heroDesc: '在本地解析会话日志、揪出昂贵的死循环重试，并在下一次运行前设好花费上限。内置 <strong>2026 年 12 月 27 日核对的 13 个官方费率</strong>（支持随时自定义单价），以及<strong>零依赖本地 HTTP 429 预算代理</strong>。',
+      heroTry: '立即排查成本与日志 ↓',
       heroBundle: '💎 3合1 全家桶 ($39.99)',
-      tabSim: '1. 上下文与缓存费用模拟',
+      tabSim: '1. 情景成本模拟',
       tabForensics: '2. JSONL 会话日志取证',
       tabXray: '3. Prompt X光与瘦身',
-      tabBreaker: '4. HTTP 429 熔断代理配置',
-      kpiUnopt: '未优化月均烧钱',
-      kpiOpt: 'TokenGuard 优化后',
-      kpiSave: '每月 / 每年省下',
+      tabBreaker: '4. HTTP 429 代理配置',
+      kpiUnopt: '无缓存基准情景',
+      kpiOpt: '优化后情景',
+      kpiSave: '模拟月度 / 年度差额',
       kpiCliff: '峰值上下文 / 长上下文计价档',
-      simParams: '工作负载与降本杠杆',
+      simParams: '模拟假设与优化参数',
       btnCiPreset: '🔥 模拟 CI 跑飞负载',
-      lblModel: '主力推理模型（2026/12/27 官方费率）',
+      lblModel: '参考模型（2026/12/27 核对费率）',
       lblPrefix: '系统提示词 + MCP 工具定义',
       lblTurns: '单次 Agent 会话轮数',
       lblDelta: '每轮新增上下文（代码/日志）',
       lblOut: '每轮输出 + 思考 Token',
       lblSessions: '每日会话次数（开发或 CI）',
-      optLevers: 'TokenGuard 降本杠杆',
+      optLevers: '降本杠杆',
       lblCache: 'Prompt Cache 缓存命中率',
       lblCompact: '自动 <code>/compact</code> 上下文压缩频率',
       lblRoute: '常规步骤路由到轻量模型比例',
-      chartCurveTitle: '单次会话累计花费曲线（第 1 轮 → 第 N 轮）',
-      chartCurveSub: '红线：无压缩 + 长上下文跳档账单 · 绿线：缓存读写 + 自动压缩 + 分层路由',
-      matrixTitle: '13 大官方模型月度账单对比（2026-12-27 核验费率）',
+      chartCurveTitle: '情景模拟：单次会话累计花费（第 1 轮 → 第 N 轮）',
+      chartCurveSub: '假设说明：红线模拟每轮完整重传递增历史且无缓存、无压缩/截断的情况；实际账单会因缓存、上下文压缩与工具结果裁剪而变化。',
+      matrixTitle: '13 个模型情景对比（2026-12-27 核对费率）',
       forInputTitle: '拖入或粘贴 Claude Code / API <code>.jsonl</code> 会话日志',
       btnDemoRunaway: '🔥 加载 CI 死循环案例',
       btnDemoHealthy: '✅ 加载高缓存健康会话',
@@ -196,15 +196,15 @@
       btnCopyDiet: '复制瘦身后提示词',
       xrayOutTitle: 'Token 构成 X 光解剖与年度省钱测算',
       xrayCompressedPreview: '压缩后预览',
-      brkTitle: '本地 HTTP 429 预算熔断代理策略',
-      brkSub: '为 Pro 版内置的零依赖代理防火墙 <code>tokenguard-proxy.mjs</code> 配置日上限、会话上限与重试死循环熔断规则。',
+      brkTitle: '本地 HTTP 429 预算上限策略',
+      brkSub: '为 Pro 版内置的单文件可审查代理 <code>tokenguard-proxy.mjs</code> 配置日上限、会话上限与重试死循环规则。',
       proTag: '7 天首发优惠 (12/27–1/3) · 首批限 10 名 · 码: LAUNCH7',
-      proTitle: '在开发机与 CI 部署零依赖本地 HTTP 429 预算熔断代理',
-      proDesc: '从浏览器手动估算升级为本地运行时自动拦截，含可复现预算上限测试套件：',
+      proTitle: '在下一次 AI 编程运行前，把花费上限锁在本地',
+      proDesc: '从浏览器事后排查升级为本地自动预算控制与批量日志分析：',
       proCta: '获取 TokenGuard Pro ($14.99 首发) →',
       bunTag: '3合1 开发者全家桶 · 买断 $39.99',
-      bunTitle: '💎 2027 AI 工程全栈三合一全家桶',
-      bunDesc: '一套包含 AgentRules Pro + MCPShield Pro + TokenGuard Pro：',
+      bunTitle: '💎 AI 工程全栈三合一全家桶',
+      bunDesc: '一套包含 AgentRules Pro + TokenGuard Pro + MCPShield Pro：',
       bunCta: '入手三合一全家桶 ($39.99) →'
     }
   };
@@ -419,7 +419,24 @@
     document.getElementById('v-cache').textContent = `${Math.round(params.cacheRate * 100)}%`;
     document.getElementById('v-route').textContent = `${Math.round(params.routePct * 100)}%`;
 
-    const model = MODELS.find((m) => m.id === els.modelSelect.value) || MODELS[0];
+    let model = MODELS.find((m) => m.id === els.modelSelect.value) || MODELS[0];
+    const useCustom = document.getElementById('use-custom-rates')?.checked;
+    if (useCustom) {
+      model = {
+        ...model,
+        id: 'custom-rate',
+        name: `${model.name} (Custom Rates)`,
+        input: Math.max(0, Number(document.getElementById('custom-in')?.value) || 0),
+        output: Math.max(0, Number(document.getElementById('custom-out')?.value) || 0),
+        cacheWrite: Math.max(0, Number(document.getElementById('custom-cw')?.value) || 0),
+        cacheRead: Math.max(0, Number(document.getElementById('custom-cr')?.value) || 0),
+        longThreshold: null,
+        longInMult: 1,
+        longOutMult: 1,
+        longCacheMult: 1,
+        note: 'Custom override'
+      };
+    }
     const sim = simulateModel(model, params);
     const monthlyMult = params.sessionsPerDay * 30;
     const moUnopt = sim.unoptSession * monthlyMult;
@@ -432,7 +449,7 @@
     document.getElementById('kpi-opt-val').textContent = fmtMoney(moOpt);
     document.getElementById('kpi-opt-sub').textContent = `${fmtMoney(sim.optSession)} / session · -${pctSave}%`;
     document.getElementById('kpi-save-val').textContent = `${fmtMoney(moSave)} / mo`;
-    document.getElementById('kpi-save-sub').textContent = `${fmtMoney(moSave * 12, 0)} / year saved (${pctSave}%)`;
+    document.getElementById('kpi-save-sub').textContent = `${fmtMoney(moSave * 12, 0)} / year delta (${pctSave}%)`;
     document.getElementById('kpi-cliff-val').textContent = `${Math.round(sim.peakCtx / 1000)}K tok`;
     if (model.longThreshold) {
       const kThresh = Math.round(model.longThreshold / 1000);
@@ -440,7 +457,9 @@
         ? `⚠️ Crosses ${kThresh}K long-context tier (${model.longInMult}x in / ${model.longOutMult}x out)!`
         : `Under ${kThresh}K long-context threshold (${model.note})`;
     } else {
-      document.getElementById('kpi-cliff-sub').textContent = `Flat standard rate across 1M context (${model.note})`;
+      document.getElementById('kpi-cliff-sub').textContent = useCustom
+        ? `Using custom rates: $${model.input}/$${model.output} per 1M`
+        : `Flat standard rate across 1M context (${model.note})`;
     }
 
     drawCurveCanvas(sim.unoptCurve, sim.optCurve);
@@ -454,7 +473,7 @@
     els.tableBody.innerHTML = '';
     for (const r of rows) {
       const tr = document.createElement('tr');
-      if (r.m.id === model.id) tr.className = 'active-row';
+      if (!useCustom && r.m.id === model.id) tr.className = 'active-row';
       const pct = r.moU > 0 ? Math.round(((r.moU - r.moO) / r.moU) * 100) : 0;
       tr.innerHTML = `<td><strong>${r.m.name}</strong> <span style="opacity:.65;font-size:11px">(${r.m.note})</span></td><td><code>$${r.m.input} / $${r.m.output} / $${r.m.cacheRead}</code></td><td>${fmtMoney(r.moU)}</td><td><strong>${fmtMoney(r.moO)}</strong></td><td class="save-badge">-${pct}%</td>`;
       els.tableBody.appendChild(tr);
@@ -756,6 +775,29 @@ In order to make sure our code stays maintainable over time, it is very importan
     el.addEventListener('input', renderSimulator);
     el.addEventListener('change', renderSimulator);
   });
+
+  const customChk = document.getElementById('use-custom-rates');
+  const customBox = document.getElementById('custom-rates-box');
+  if (customChk && customBox) {
+    customChk.addEventListener('change', () => {
+      customBox.style.display = customChk.checked ? 'block' : 'none';
+      if (customChk.checked) {
+        const m = MODELS.find((x) => x.id === els.modelSelect.value) || MODELS[0];
+        document.getElementById('custom-in').value = m.input;
+        document.getElementById('custom-out').value = m.output;
+        document.getElementById('custom-cw').value = m.cacheWrite;
+        document.getElementById('custom-cr').value = m.cacheRead;
+      }
+      renderSimulator();
+    });
+    ['custom-in', 'custom-out', 'custom-cw', 'custom-cr'].forEach((id) => {
+      const inp = document.getElementById(id);
+      if (inp) {
+        inp.addEventListener('input', renderSimulator);
+        inp.addEventListener('change', renderSimulator);
+      }
+    });
+  }
 
   document.getElementById('btn-ci-preset').addEventListener('click', () => {
     els.modelSelect.value = 'claude-opus-5-6';
