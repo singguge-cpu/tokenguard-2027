@@ -917,11 +917,17 @@ In order to make sure our code stays maintainable over time, it is very importan
     applyLang('zh');
   }
 
-  ['btn-analyze-jsonl', 'btn-export-report', 'btn-compress', 'btn-copy-compressed', 'btn-copy-brk', 'btn-dl-brk', 'btn-ci-preset'].forEach((id) => {
+  ['btn-analyze-jsonl', 'btn-export-report', 'btn-compress', 'btn-copy-compressed', 'btn-copy-brk', 'btn-dl-brk', 'btn-ci-preset', 'btn-demo-runaway', 'btn-demo-healthy', 'btn-sample-prompt'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => {
       if (!coreActionTracked) { coreActionTracked = true; trackEvent('core_action', id); }
     });
+  });
+  fileIn.addEventListener('change', () => {
+    if (!coreActionTracked) { coreActionTracked = true; trackEvent('core_action', 'jsonl_upload'); }
+  });
+  dz.addEventListener('drop', () => {
+    if (!coreActionTracked) { coreActionTracked = true; trackEvent('core_action', 'jsonl_drop'); }
   });
   document.querySelectorAll('a[data-cta]').forEach((a) => {
     a.addEventListener('click', () => trackEvent('cta_click', a.dataset.cta || 'gumroad'));
