@@ -55,6 +55,18 @@ What this local simulation proves:
 | **Session Log Forensics** | Manual drop of 1 `.jsonl` file in browser | `tokenguard-audit.mjs` batch-scans `~/.claude/projects/**/*.jsonl` & exports Markdown + CSV |
 | **CI & Hooks** | Manual copy | Includes `budget-guard-hook.mjs`, GitHub Actions CI guard & `node --test` integration tests |
 
+---
+
+## Honest Comparison: When Free Tools Are Enough vs. TokenGuard Pro
+
+| Approach | Best For | Key Trade-off |
+| :--- | :--- | :--- |
+| **Anthropic / OpenAI Console Billing Limits** | Org-wide monthly hard spend ceilings | Delayed alerts; cannot stop a single runaway coding loop at `$1.50/session` or detect identical retry loops |
+| **`ccusage` / Local CLI Log Readers (Free OSS)** | Quick terminal summary of past Claude Code sessions | Post-hoc reporting only — tells you what you already spent, does not intercept live requests |
+| **LiteLLM Proxy / Enterprise AI Gateways (OSS/SaaS)** | Multi-team routing, RBAC, centralized DB analytics | Requires Python/Docker/Postgres stack and ongoing ops overhead |
+| **TokenGuard Free Studio (This Repo, MIT)** | Investigating past `.jsonl` logs & simulating model rates locally | Browser-only analysis; does not block live requests |
+| **TokenGuard Pro (`$14.99` Launch / `$29.99` Reg.)** | Solo devs & small teams wanting a **290-line, zero-dep, inspectable localhost HTTP 429 / SSE / retry-loop circuit breaker** + batch log forensics | Localhost single-machine proxy (`127.0.0.1`); not a multi-tenant cloud gateway |
+
 ## Companion Developer Tools (MAW Developer Tools)
 - 🧩 **AgentRules Studio** (Safe multi-IDE `CLAUDE.md` / `AGENTS.md` / Cursor `.mdc` sync): https://agent-rules-2027-977732096673.us-east1.run.app
 - 🛡️ **MCPShield Studio** (Local MCP & Claude Code static security auditor): https://singguge-cpu.github.io/mcpshield-2027/
