@@ -44,7 +44,7 @@
         <p class="hero-desc" data-i18n="heroDesc">Inspect your session logs locally, identify expensive retries, and set spending limits before your next run. Includes <strong>13 official API rate sheets checked Dec 27, 2026</strong> (plus custom rate overrides) and a <strong>zero-dependency localhost HTTP 429 budget cap proxy</strong>.</p>
         <div class="hero-cta-row">
           <a href="#workbench" class="btn btn-primary" data-i18n="heroTry">Inspect Costs &amp; Logs ↓</a>
-          <a href="#repro-demo" class="btn btn-outline">▶ Watch 45s Budget-Cap Test</a>
+          <a href="#repro-demo" class="btn btn-outline" data-i18n="heroDemoBtn">▶ Watch 45s Budget-Cap Test</a>
           <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027?utm_source=tokenguard_app&utm_medium=hero" target="_blank" rel="noopener" class="btn btn-gold" data-cta="suite_3in1" data-i18n="heroBundle">💎 3-in-1 Suite ($39.99)</a>
         </div>
       </div>
@@ -318,10 +318,10 @@
     <section id="repro-demo" class="card" style="margin-top:24px;padding:22px;">
       <div class="card-head" style="margin-bottom:10px;">
         <div>
-          <h2 style="margin:0 0 4px 0;">Reproducible Local Budget-Cap Demo (Simulated Mock Upstream · $0 API Spend)</h2>
-          <p class="muted" style="margin:0;">Recorded directly from running <code>node test/repro-budget-cap.mjs</code> locally against a zero-cost mock upstream server. Clone the MIT repo and run it yourself in 2 seconds:</p>
+          <h2 style="margin:0 0 4px 0;" data-i18n="demoTitle">Reproducible Local Budget-Cap Demo (Simulated Mock Upstream · $0 API Spend)</h2>
+          <p class="muted" style="margin:0;" data-i18n="demoSub">Recorded directly from running <code>node test/repro-budget-cap.mjs</code> locally against a zero-cost mock upstream server. Clone the MIT repo and run it yourself in 2 seconds:</p>
         </div>
-        <a href="https://github.com/singguge-cpu/tokenguard-2027/blob/main/test/repro-budget-cap.mjs" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Inspect Test Script ↗</a>
+        <a href="https://github.com/singguge-cpu/tokenguard-2027/blob/main/test/repro-budget-cap.mjs" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-i18n="demoInspectBtn">Inspect Test Script ↗</a>
       </div>
       <div style="text-align:center;margin-top:12px;">
         <img src="./demo-tokenguard.gif" alt="Reproducible TokenGuard HTTP 429 budget-cap simulation demo" style="width:100%;max-width:920px;border-radius:12px;border:1px solid rgba(148,163,184,0.22);" />
@@ -330,8 +330,8 @@
 
     <!-- TRANSPARENT PROXY TRUST & BEHAVIOR FAQ -->
     <section class="card" style="margin-top:24px;padding:22px;">
-      <h2 style="margin:0 0 10px 0;">Local Proxy Trust, Privacy &amp; Edge-Case FAQ</h2>
-      <p class="muted" style="margin:0 0 14px 0;">Before pointing any AI coding tool at a local HTTP proxy, you deserve straight answers about how it handles keys, streaming, concurrency, and failure recovery:</p>
+      <h2 style="margin:0 0 10px 0;" data-i18n="faqTitle">Local Proxy Trust, Privacy &amp; Edge-Case FAQ</h2>
+      <p class="muted" style="margin:0 0 14px 0;" data-i18n="faqSub">Before pointing any AI coding tool at a local HTTP proxy, you deserve straight answers about how it handles keys, streaming, concurrency, and failure recovery:</p>
       <div class="table-wrap">
         <table class="price-table">
           <thead>
@@ -341,13 +341,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>1. Are my API keys logged or stored?</strong></td><td><strong>No.</strong> Auth headers (<code>x-api-key</code>, <code>Authorization</code>) are forwarded in memory only and never written to JSONL logs, stdout, or <code>/dashboard</code>.</td></tr>
-            <tr><td><strong>2. Is my source code or prompt uploaded anywhere?</strong></td><td><strong>No.</strong> The proxy binds strictly to <code>127.0.0.1</code> (localhost) and forwards traffic only to the upstream URL you configure (e.g. <code>api.anthropic.com</code> or a local mock).</td></tr>
-            <tr><td><strong>3. Do streaming (SSE) responses work?</strong></td><td><strong>Yes.</strong> <code>text/event-stream</code> responses are streamed straight through to your client chunk-by-chunk while parsing standard SSE <code>usage</code> frames for cost accounting.</td></tr>
-            <tr><td><strong>4. Can concurrent in-flight requests exceed the cap?</strong></td><td><strong>Yes, by the cost of in-flight calls.</strong> Budget caps are checked pre-flight against settled spend; requests launched simultaneously can finish before the counter updates. Set caps with a small buffer.</td></tr>
-            <tr><td><strong>5. What if a strict cap interrupts a normal task?</strong></td><td>Start with <code>onTrip: "warn_only"</code> (shadow audit) to measure normal spend without blocking, or use <code>onTrip: "downgrade"</code> to switch to a cheaper fallback model instead of hard <code>HTTP 429</code>.</td></tr>
-            <tr><td><strong>6. How do I recover or bypass if the proxy fails?</strong></td><td>Instant 1-line bypass: <code>unset ANTHROPIC_BASE_URL OPENAI_BASE_URL</code>. No IDE binaries, system certs, or global network settings are modified.</td></tr>
-            <tr><td><strong>7. Can I audit the source code before running it?</strong></td><td><strong>Yes.</strong> Plain unminified Node.js ESM (~290 lines, zero npm dependencies) with full <code>node --test</code> integration tests included.</td></tr>
+            <tr><td><strong data-i18n="faqQ1">1. Are my API keys logged or stored?</strong></td><td data-i18n="faqA1"><strong>No.</strong> Auth headers (<code>x-api-key</code>, <code>Authorization</code>) are forwarded in memory only and never written to JSONL logs, stdout, or <code>/dashboard</code>.</td></tr>
+            <tr><td><strong data-i18n="faqQ2">2. Is my source code or prompt uploaded anywhere?</strong></td><td data-i18n="faqA2"><strong>No.</strong> The proxy binds strictly to <code>127.0.0.1</code> (localhost) and forwards traffic only to the upstream URL you configure (e.g. <code>api.anthropic.com</code> or a local mock).</td></tr>
+            <tr><td><strong data-i18n="faqQ3">3. Do streaming (SSE) responses work?</strong></td><td data-i18n="faqA3"><strong>Yes.</strong> <code>text/event-stream</code> responses are streamed straight through to your client chunk-by-chunk while parsing standard SSE <code>usage</code> frames for cost accounting.</td></tr>
+            <tr><td><strong data-i18n="faqQ4">4. Can concurrent in-flight requests exceed the cap?</strong></td><td data-i18n="faqA4"><strong>Yes, by the cost of in-flight calls.</strong> Budget caps are checked pre-flight against settled spend; requests launched simultaneously can finish before the counter updates. Set caps with a small buffer.</td></tr>
+            <tr><td><strong data-i18n="faqQ5">5. What if a strict cap interrupts a normal task?</strong></td><td data-i18n="faqA5">Start with <code>onTrip: "warn_only"</code> (shadow audit) to measure normal spend without blocking, or use <code>onTrip: "downgrade"</code> to switch to a cheaper fallback model instead of hard <code>HTTP 429</code>.</td></tr>
+            <tr><td><strong data-i18n="faqQ6">6. How do I recover or bypass if the proxy fails?</strong></td><td data-i18n="faqA6">Instant 1-line bypass: <code>unset ANTHROPIC_BASE_URL OPENAI_BASE_URL</code>. No IDE binaries, system certs, or global network settings are modified.</td></tr>
+            <tr><td><strong data-i18n="faqQ7">7. Can I audit the source code before running it?</strong></td><td data-i18n="faqA7"><strong>Yes.</strong> Plain unminified Node.js ESM (~290 lines, zero npm dependencies) with full <code>node --test</code> integration tests included.</td></tr>
           </tbody>
         </table>
       </div>
@@ -355,22 +355,22 @@
 
     <!-- FREE VS PRO WORKFLOW COMPARISON -->
     <section class="card" style="margin-top:24px;padding:22px;">
-      <h2 style="margin:0 0 10px 0;">Free Web Studio vs. TokenGuard Pro — Exact Workflow Difference</h2>
-      <p class="muted" style="margin:0 0 14px 0;">The Free Studio helps you <strong>discover where money went</strong>. TokenGuard Pro lets you <strong>enforce spending limits automatically on future runs</strong>.</p>
+      <h2 style="margin:0 0 10px 0;" data-i18n="cmpTitle">Free Web Studio vs. TokenGuard Pro — Exact Workflow Difference</h2>
+      <p class="muted" style="margin:0 0 14px 0;" data-i18n="cmpSub">The Free Studio helps you <strong>discover where money went</strong>. TokenGuard Pro lets you <strong>enforce spending limits automatically on future runs</strong>.</p>
       <div class="table-wrap">
         <table class="price-table">
           <thead>
             <tr>
-              <th>Workflow Step</th>
-              <th>Free Web Studio (This Page)</th>
-              <th>TokenGuard Pro ($29.99 · $14.99 Launch)</th>
+              <th data-i18n="cmpColStep">Workflow Step</th>
+              <th data-i18n="cmpColFree">Free Web Studio (This Page)</th>
+              <th data-i18n="cmpColPro">TokenGuard Pro ($29.99 · $14.99 Launch)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Cost Modeling</strong></td><td>Interactive browser simulator (13 checked models + custom rates)</td><td>Same offline HTML + live per-request metering on localhost</td></tr>
-            <tr><td><strong>Runtime Spend Cutoff</strong></td><td>Generates config JSON only (no local proxy server)</td><td>Runs <code>tokenguard-proxy.mjs</code> — supports hard <code>HTTP 429</code>, smart model downgrade, or <code>warn_only</code> shadow audit + live SSE pass-through</td></tr>
-            <tr><td><strong>Log Forensics</strong></td><td>Manual drag-and-drop 1 <code>.jsonl</code> file at a time</td><td><code>tokenguard-audit.mjs</code> batch-scans all <code>~/.claude/projects/**/*.jsonl</code> &amp; exports CSV/MD reports</td></tr>
-            <tr><td><strong>Verification</strong></td><td>Visual charts in browser</td><td>Includes reproducible <code>repro-budget-cap.mjs</code> benchmark &amp; <code>node --test</code> integration suite</td></tr>
+            <tr><td><strong data-i18n="cmpR1k">Cost Modeling</strong></td><td data-i18n="cmpR1f">Interactive browser simulator (13 checked models + custom rates)</td><td data-i18n="cmpR1p">Same offline HTML + live per-request metering on localhost</td></tr>
+            <tr><td><strong data-i18n="cmpR2k">Runtime Spend Cutoff</strong></td><td data-i18n="cmpR2f">Generates config JSON only (no local proxy server)</td><td data-i18n="cmpR2p">Runs <code>tokenguard-proxy.mjs</code> — supports hard <code>HTTP 429</code>, smart model downgrade, or <code>warn_only</code> shadow audit + live SSE pass-through</td></tr>
+            <tr><td><strong data-i18n="cmpR3k">Log Forensics</strong></td><td data-i18n="cmpR3f">Manual drag-and-drop 1 <code>.jsonl</code> file at a time</td><td data-i18n="cmpR3p"><code>tokenguard-audit.mjs</code> batch-scans all <code>~/.claude/projects/**/*.jsonl</code> &amp; exports CSV/MD reports</td></tr>
+            <tr><td><strong data-i18n="cmpR4k">Verification</strong></td><td data-i18n="cmpR4f">Visual charts in browser</td><td data-i18n="cmpR4p">Includes reproducible <code>repro-budget-cap.mjs</code> benchmark &amp; <code>node --test</code> integration suite</td></tr>
           </tbody>
         </table>
       </div>
