@@ -32,9 +32,30 @@ export const RATES_PER_1M = {
   'gemini-3.8-flash':  { in: 0.75, out: 3.75,  cw: 0.75,  cr: 0.075, longAt: null,   inM: 1, outM: 1, cM: 1 }
 };
 
-export function computeVerifiedCost(model, usage = {}) {
+const JAN_01_2027_MS = Date.parse('2027-01-01T00:00:00Z');
+const JAN_12_2027_MS = Date.parse('2027-01-12T00:00:00Z');
+
+export function resolveEffectiveRate(model, asOf = new Date()) {
   const m = String(model || '').toLowerCase();
-  const rate = RATES_PER_1M[m] || Object.entries(RATES_PER_1M).find(([k]) => m.includes(k))?.[1] || RATES_PER_1M['claude-sonnet-5-6'];
+  const matchedKey = RATES_PER_1M[m]
+    ? m
+    : (Object.keys(RATES_PER_1M).find((k) => m.includes(k)) || 'claude-sonnet-5-6');
+  const base = { ...RATES_PER_1M[matchedKey] };
+  const ts = asOf instanceof Date ? asOf.getTime() : Date.parse(asOf);
+  if (matchedKey === 'gemini-3.8-flash' && ts >= JAN_01_2027_MS) {
+    base.in = 1.50;
+    base.out = 7.50;
+    base.cw = 1.50;
+    base.cr = 0.15;
+  }
+  if (matchedKey === 'gemini-4-carbon' && ts >= JAN_12_2027_MS) {
+    base.cw = 5.00;
+  }
+  return base;
+}
+
+export function computeVerifiedCost(model, usage = {}, asOf = new Date()) {
+  const rate = resolveEffectiveRate(model, asOf);
   const inTok = Number(usage.input_tokens || usage.prompt_tokens || 0);
   const cwTok = Number(usage.cache_creation_input_tokens || 0);
   const crTok = Number(usage.cache_read_input_tokens || usage.cached_tokens || 0);
@@ -186,10 +207,21 @@ async function runBenchmark() {
   assert.equal(upstreamHits - hitsStartLoop, 3, 'Upstream must stop at exactly 3 calls');
   console.log(`[PASS] Identical Retry Loop (limit=3): 4th call blocked with HTTP ${rLoopTrip.status} (${jLoopTrip.error.type}) | Upstream calls = 3`);
 
+  // Scenario 4: Date-aware 2027 Gemini Rate Transitions (Jan 1 & Jan 12, 2027)
+  const flashDec31 = computeVerifiedCost('gemini-3.8-flash', { input_tokens: 100000, output_tokens: 20000 }, '2026-12-31T23:59:59Z');
+  const flashJan01 = computeVerifiedCost('gemini-3.8-flash', { input_tokens: 100000, output_tokens: 20000 }, '2027-01-01T00:00:00Z');
+  assert.ok(Math.abs(flashDec31.usd - 0.15) < 1e-6, `Expected Dec 31 $0.1500, got ${flashDec31.usd}`);
+  assert.ok(Math.abs(flashJan01.usd - 0.30) < 1e-6, `Expected Jan 1 $0.3000, got ${flashJan01.usd}`);
+  const g4Jan11 = computeVerifiedCost('gemini-4-carbon', { cache_creation_input_tokens: 100000 }, '2027-01-11T23:59:59Z');
+  const g4Jan12 = computeVerifiedCost('gemini-4-carbon', { cache_creation_input_tokens: 100000 }, '2027-01-12T00:00:00Z');
+  assert.ok(Math.abs(g4Jan11.usd - 0.40) < 1e-6, `Expected Jan 11 $0.4000, got ${g4Jan11.usd}`);
+  assert.ok(Math.abs(g4Jan12.usd - 0.50) < 1e-6, `Expected Jan 12 $0.5000, got ${g4Jan12.usd}`);
+  console.log(`[PASS] Date-aware 2027 Gemini transitions: gemini-3.8-flash Dec 31=$${flashDec31.usd.toFixed(4)} -> Jan 1=$${flashJan01.usd.toFixed(4)} (2x); gemini-4-carbon cache write Jan 11=$${g4Jan11.usd.toFixed(4)} -> Jan 12=$${g4Jan12.usd.toFixed(4)} (1.25x)`);
+
   p1.server.close();
   p2.server.close();
   upstream.close();
-  console.log('\nALL 5 REPRODUCIBLE ASSERTIONS PASSED (exit 0).');
+  console.log('\nALL 6 REPRODUCIBLE ASSERTIONS PASSED (exit 0).');
 }
 
 runBenchmark().catch((err) => {
