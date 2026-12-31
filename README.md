@@ -6,6 +6,10 @@
 - **Free AI Coding Starter Kit (`$0+`)**: https://singguge.gumroad.com/l/claude-mcp-quickstart-2027
 - **TokenGuard Pro (`$29.99` regular · `$14.99` 7-day launch offer Dec 27 – Jan 3, first 10 buyers with code `LAUNCH7`)**: https://singguge.gumroad.com/l/tokenguard-2027-pro/LAUNCH7
 
+> 🇯🇵 **日本語ユーザーの方へ**
+> - **無料 Web 版（日本語 UI 対応・完全ローカル処理）**：https://singguge-cpu.github.io/tokenguard-2027/?lang=ja （`.jsonl` ログをブラウザにドロップして高額ターン・リトライ・キャッシュ/長文跳ね上がりを即分析。**2027年1月1日 `gemini-3.8-flash` 2倍改定 & 1月12日 `gemini-4` キャッシュ書込 1.25x 自動切替＋任意単価カスタム対応**）
+> - **TokenGuard Pro（ローカル `127.0.0.1` HTTP 429 予算遮断プロキシ＋一括ログ監査 CLI）**：依存ゼロ約290行の可読 `.mjs`・SSE ストリーミング透過・`warn_only` / `downgrade` 切替対応。**通常 `$29.99` → 2027年1月3日まで先着10名限定 `$14.99`（クーポン `LAUNCH7` 自動適用）**：https://singguge.gumroad.com/l/tokenguard-2027-pro/LAUNCH7
+
 ---
 
 ## Reproducible Local Budget-Cap Demo (Simulated Mock Upstream · `$0` API Spend)
@@ -18,7 +22,7 @@ Run the exact test yourself locally with zero npm dependencies (Node.js 18+):
 node test/repro-budget-cap.mjs
 ```
 
-Full verified test log & official pricing citations: [docs/REPRO_BENCHMARK.md](./docs/REPRO_BENCHMARK.md).
+Full verified 6/6 test log & official pricing citations: [docs/REPRO_BENCHMARK.md](./docs/REPRO_BENCHMARK.md).
 
 What this local simulation proves:
 1. Accurate `claude-opus-5-6` billing including 5-minute cache write (`$5/1M`) + cache read (`$0.20/1M`).
@@ -26,6 +30,7 @@ What this local simulation proves:
 3. Accurate `claude-haiku-5-5` long-context tier (`>100,000` input tokens → `5x` jump from `$0.10/$0.50` to `$0.50/$2.50`).
 4. **Hard pre-flight `HTTP 429` (`tokenguard_budget_exceeded`)** blocking the next request before it hits upstream (`Upstream hits leaked = 0`).
 5. **Hard `HTTP 429` (`tokenguard_retry_loop_detected`)** stopping repeated identical CI retries after your configured limit.
+6. **Automatic 2027 date-aware rate transitions**: `gemini-3.8-flash` (`$0.75/$3.75` → `$1.50/$7.50` on `2027-01-01`) and `gemini-4-carbon` cache writes (`1.25x` on `2027-01-12`).
 
 ---
 
