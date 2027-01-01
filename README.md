@@ -47,7 +47,7 @@ What this local simulation proves:
 ## Official Pricing Reference Sources (Checked `2026-12-27` — Custom Rates Supported)
 - Anthropic: https://platform.claude.com/docs/en/about-claude/pricing (`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-fable-5-2`, `claude-haiku-5-5`, `claude-sonnet-4-6`)
 - OpenAI: https://developers.openai.com/api/docs/pricing (`gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna` — `>272K` long-context tier)
-- Google Gemini: https://ai.google.dev/gemini-api/docs/pricing (`gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, `gemini-3.8-flash` — promo `$0.75/$3.75` doubles to `$1.50/$7.50` on Jan 1, 2027; Gemini 4 `1.25x` cache writes start Jan 12, 2027)
+- Google Gemini: https://ai.google.dev/gemini-api/docs/pricing (`gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, `gemini-3.8-flash` — `$1.50/$7.50` active effective Jan 1, 2027 after Dec 31 promo; Gemini 4 `1.25x` cache writes start Jan 12, 2027)
 
 ---
 
